@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Cover } from '@/components/Cover';
+import { Hero } from '@/components/Hero';
+import { Img } from '@/components/Img';
+import { heroFrom } from '@/lib/hero';
 import { SHOP, TEL_HREF } from '@/lib/shop';
 
 export const metadata: Metadata = {
@@ -23,17 +25,20 @@ const ROWS: [string, string][] = [
 export default function CareersPage() {
   return (
     <>
-      <Cover title="採用情報" photo={{ name: 'staff', widths: [800, 1400], ratio: 1477 / 1108, alt: 'ファーストのスタッフ' }} focus="50% 42%" />
-      <section className="wrap sec cols first">
-        <div className="stay">
+      <Hero cars={heroFrom('CT9A')} title="RECRUIT" jp="採用情報" />
+      <section className="duo first">
+        <Img name="staff" widths={[800, 1400]} ratio={1477 / 1108} alt="ファーストのスタッフ" sizes="(max-width: 860px) 100vw, 50vw" />
+        <div>
           <h2>募集要項</h2>
           <p className="lead">買取、カーアドバイザー、整備の正社員を募集しています。</p>
-          <p style={{ margin: '12px 0 32px' }}>ご応募、ご質問はフォームまたはお電話で受け付けています。</p>
+          <p>ご応募、ご質問はフォームまたはお電話で受け付けています。</p>
           <div className="btns">
-            <Link className="btn" href="/contact">応募フォーム</Link>
+            <Link className="btn" href="/contact#form">応募フォーム</Link>
             <a href={TEL_HREF}>{SHOP.tel}</a>
           </div>
         </div>
+      </section>
+      <section className="wrap sec">
         <table className="table">
           <tbody>{ROWS.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
         </table>

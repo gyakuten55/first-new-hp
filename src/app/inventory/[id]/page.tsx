@@ -101,7 +101,7 @@ export default async function CarPage({ params }: Props) {
       <article className="detail">
         <Gallery name={car.model} photos={photos} />
         <div className="panel">
-          <p className="crumb"><Link href="/inventory">在庫車</Link>　/　<Link href={`/inventory?maker=${encodeURIComponent(car.maker)}`}>{car.maker}</Link></p>
+          <p className="crumb"><Link href="/inventory">在庫車</Link>　/　<Link href={`/inventory?maker=${encodeURIComponent(car.maker)}#list`}>{car.maker}</Link></p>
           <h1>{car.model}</h1>
           <p className="grade">{car.grade}</p>
           <Price value={car.price.total} />
@@ -110,7 +110,7 @@ export default async function CarPage({ params }: Props) {
             {keys.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
           <div className="btns">
-            <Link className="btn" href={`/contact?car=${car.id}`}>この車について問い合わせる</Link>
+            <Link className="btn" href={`/contact?car=${car.id}#form`}>この車について問い合わせる</Link>
             <a className="btn soft half" href={TEL_HREF}>{SHOP.tel}</a>
             <a className="btn soft half" href={SHOP.line} target="_blank" rel="noopener noreferrer">LINE</a>
           </div>

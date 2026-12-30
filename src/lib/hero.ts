@@ -1,5 +1,5 @@
 /**
- * トップの最初に出る車。店の在庫写真の壁と床だけを暗くしたもので、車の色や形は変えていない。
+ * 各ページの最初に出る車。店の在庫写真の壁と床だけを暗くしたもので、車の色や形は変えていない。
  * 画像は scripts/make-hero.py が public/img/hero/ に作る（<id>-2000.webp / <id>-1100.webp / <id>-mask.webp）。
  * mask は車の形を抜いた型で、型式の文字を車の後ろに回すために使う。
  * 店の雰囲気を見せる画像で、在庫とは連動しない（車種名や価格は載せない）。name は読み上げ用。
@@ -22,3 +22,9 @@ export const HERO: HeroCar[] = [
   { id: 'AU6973714663', code: 'CT9A', em: [4.26, 2.36], name: 'ランサーエボリューションIX GSR', paint: '#b9bec6' },
   { id: 'AU7102149914', code: 'RPS13', em: [5.08, 2.89], name: '180SX タイプII', paint: '#73767c' },
 ];
+
+/** 並びはそのままで、最初の車だけを変える。ページごとに違う車から始めるために使う */
+export const heroFrom = (code?: string): HeroCar[] => {
+  const i = Math.max(0, HERO.findIndex((c) => c.code === code));
+  return [...HERO.slice(i), ...HERO.slice(0, i)];
+};

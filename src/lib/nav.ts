@@ -7,7 +7,7 @@ export interface StockNav { all: number; cars: NavCar[]; makers: (NavLink & { ca
 
 const small = (c: CarLite): NavCar => ({ id: c.id, model: c.model, price: c.price === null ? '応談' : `${c.priceText}万円`, year: c.year, photo: c.photo });
 const link = (name: keyof Query, key: string, label: string): NavLink => ({
-  label, href: `/inventory?${new URLSearchParams({ [name]: key })}`, count: LITE.filter((c) => match(c, { ...EMPTY, [name]: key })).length,
+  label, href: `/inventory?${new URLSearchParams({ [name]: key })}#list`, count: LITE.filter((c) => match(c, { ...EMPTY, [name]: key })).length,
 });
 
 /** メニューに出す、在庫の内訳。在庫データから作るので、毎日の更新で台数も写真も入れ替わる */

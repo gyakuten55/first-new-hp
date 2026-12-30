@@ -9,7 +9,7 @@ import { SHOP } from '@/lib/shop';
 import './globals.css';
 
 const en = Archivo({ variable: '--f-en', subsets: ['latin'], axes: ['wdth'], display: 'swap' });
-/* トップの車の後ろに立つ、型式の文字だけに使う */
+/* 最初の画面の、車の後ろに立つ型式と英語のページ名に使う */
 const code = Anybody({ variable: '--f-code', subsets: ['latin'], axes: ['wdth'], display: 'swap' });
 /* 使っている文字だけの日本語フォント。ビルドの直前に scripts/fonts.mjs が作る */
 const jp = localFont({

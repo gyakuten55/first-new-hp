@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { AssessmentForm } from '@/components/AssessmentForm';
-import { Cover } from '@/components/Cover';
+import { Hero } from '@/components/Hero';
 import { Img } from '@/components/Img';
 import { Ledger } from '@/components/Ledger';
 import { Reach } from '@/components/Reach';
 import { FAQ, STEPS } from '@/lib/buying';
+import { heroFrom } from '@/lib/hero';
 import { BUYING } from '@/lib/store';
 
 export const metadata: Metadata = {
@@ -22,9 +23,9 @@ const ld = {
 export default function KaitoriPage() {
   return (
     <>
-      <Cover title="買取" photo={{ name: 'carrier', widths: [900, 1478], ratio: 1478 / 1108, alt: '積載車に載せたAE86トレノ' }} focus="50% 58%" cta>
-        <a className="dock-cta" href="#form">無料買取査定</a>
-      </Cover>
+      <Hero cars={heroFrom('AE86')} title="SELL YOUR CAR" jp="買取">
+        <a href="#form">無料買取査定</a>
+      </Hero>
 
       <section className="duo first">
         <Img name="truck" widths={[800, 1400]} ratio={4 / 3} alt="引き取ったRX-7を載せた、自社の積載車" sizes="(max-width: 860px) 100vw, 50vw" />

@@ -80,15 +80,11 @@ b, strong, th { font-weight: 700; }
 .page-head.wide p { margin: 0; font-size: 14px; }
 
 /* ---------- 写真を大きく使う面 ---------- */
-/* 下層ページの最初の画面。白い面が下のページからそのまま写真の上へ出てきた形で、見出しを載せる */
-.cover { position: relative; overflow: hidden; height: min(80svh, 860px); min-height: 520px; margin-top: calc(var(--head) * -1); }
-.cover > img, .scene > img { width: 100%; height: 100%; object-fit: cover; }
-.cover::after { content: ""; position: absolute; inset: 0 0 auto; height: 220px; background: linear-gradient(rgb(0 0 0 / 0.62), transparent); pointer-events: none; }
+/* 写真の下端に、下の白いページがそのまま出てきた形で見出しを載せる */
+.scene > img { width: 100%; height: 100%; object-fit: cover; }
 .dock { position: absolute; z-index: 1; inset: auto 0 0; display: flex; align-items: flex-end; pointer-events: none; }
 .dock > * { pointer-events: auto; }
 .dock-title { display: grid; align-content: end; min-height: 112px; background: #fff; padding: 24px clamp(32px, 4vw, 72px) 0 var(--pad); }
-.dock-cta { display: grid; place-items: center; min-width: clamp(220px, 20vw, 300px); height: 112px; background: var(--red); color: #fff; font-size: 20px; font-weight: 700; letter-spacing: 0.06em; text-decoration: none; transition: background-color 0.25s; }
-.dock-cta:hover { background: #a50e16; }
 .scene { position: relative; height: clamp(380px, 48vw, 860px); }
 .scene > img { object-position: 50% 76%; }
 /* 写真と文章を半分ずつ。写真は画面の端まで出す */
@@ -212,7 +208,7 @@ body:has([data-cover="cta"]:not([data-passed="true"])) .head-tel { margin-right:
 .menu-foot a + a { background: var(--red); color: #fff; }
 .quick { display: none; }
 
-/* ---------- トップの最初の画面 ---------- */
+/* ---------- 最初の画面 ---------- */
 .hero { position: relative; overflow: hidden; height: 100svh; min-height: 640px; max-height: 1240px; margin-top: calc(var(--head) * -1); --w: max(min(100vw, 160svh), 1000px); --y: calc(var(--head) + 20px - var(--w) * 0.142); }
 .hero-stage { position: absolute; left: 50%; width: var(--w); height: calc(var(--w) * 0.75); margin-left: calc(var(--w) * -0.5); top: var(--y); }
 .hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.1s ease, visibility 0s 1.1s; }
@@ -229,7 +225,7 @@ body:has([data-cover="cta"]:not([data-passed="true"])) .head-tel { margin-right:
   font-family: var(--f-code), sans-serif; font-weight: 900; font-stretch: 150%; line-height: 0.8; white-space: nowrap;
   font-size: calc(var(--w) * 0.93 / var(--em)); letter-spacing: -0.01em;
 }
-.hero-foot { position: absolute; inset: auto 0 0; display: flex; align-items: flex-end; justify-content: space-between; padding-right: var(--pad); }
+.hero-foot { position: absolute; inset: auto 0 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 0 28px; padding-right: var(--pad); }
 /* 下の白いページがそのまま写真の上に出てきた形の、2 つの入口 */
 .hero-nav { display: flex; background: #fff; color: #121315; }
 .hero-nav a { display: grid; align-content: center; min-width: clamp(220px, 20vw, 300px); height: 112px; padding-inline: 40px; font-size: 20px; font-weight: 700; letter-spacing: 0.06em; text-decoration: none; transition: background-color 0.25s; }
@@ -237,6 +233,10 @@ body:has([data-cover="cta"]:not([data-passed="true"])) .head-tel { margin-right:
 .hero-nav a:hover { background: #ebebea; }
 .hero-nav a + a { background: var(--red); color: #fff; }
 .hero-nav a + a:hover { background: #a50e16; }
+.hero-page { display: flex; align-items: flex-end; }
+.hero-page h1 { display: grid; align-content: center; min-height: 112px; padding: 0 clamp(32px, 4vw, 72px) 0 var(--pad); background: #fff; color: #121315; font-family: var(--f-code), var(--f-jp), sans-serif; font-weight: 800; font-stretch: 130%; font-size: clamp(24px, 3.5vw, 56px); line-height: 1; letter-spacing: 0; white-space: nowrap; }
+.hero-page a { display: grid; place-items: center; min-width: clamp(160px, 20vw, 300px); height: 112px; background: var(--red); color: #fff; font-size: 20px; font-weight: 700; letter-spacing: 0.06em; text-decoration: none; transition: background-color 0.25s; }
+.hero-page a:hover { background: #a50e16; }
 .hero-tabs { display: flex; align-items: center; gap: 6px; padding-bottom: 28px; }
 .hero-tabs button { background: none; border: 0; padding: 0; height: 32px; color: #fff; }
 .hero-tab { position: relative; width: clamp(24px, 2.6vw, 40px); }
@@ -348,6 +348,7 @@ body:has([data-cover="cta"]:not([data-passed="true"])) .head-tel { margin-right:
 .insta iframe { display: block; width: 100%; height: calc(210px + 67cqw); border: 1px solid var(--line); background: #fff; }
 
 /* ---------- 表・流れ・質問 ---------- */
+.map { display: block; width: 100%; height: clamp(320px, 32vw, 520px); border: 0; }
 .table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--line); }
 .table th, .table td { padding: 20px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.85; }
 .table th { width: 8em; font-weight: 400; color: var(--sub); font-size: 14px; }
@@ -445,23 +446,23 @@ body:has([data-cover="cta"]:not([data-passed="true"])) .head-tel { margin-right:
   .head-logo { width: 124px; }
   .cols, .cols.main, .detail, .duo, .split { grid-template-columns: minmax(0, 1fr); }
   .stay, .split-info > div { position: static; }
-  .cover { height: min(66svh, 128vw); min-height: 400px; }
-  .cover::after { height: 140px; }
-  .cover .dock:has(.dock-cta) { right: 0; }
   .dock-title { min-height: 76px; padding: 18px 28px 0 var(--pad); }
-  .dock-cta { min-width: 0; flex: 1 1 auto; height: 76px; font-size: 16px; padding-inline: 16px; }
   .duo > img, .duo > iframe { min-height: 0; height: auto; aspect-ratio: 5 / 4; }
   .duo.flip > :first-child { order: 0; }
   .duo > div, .duo.flip > div { padding: 40px var(--pad) 56px; }
   .duo:not(.tone) > div { padding-bottom: 0; }
   .split-info { padding: 48px var(--pad) 52px; }
   .split-form { padding: 52px var(--pad) 88px; }
+  .split-info:not(.on-dark) + .split-form { padding-top: 0; }
 
   .hero { --h: min(100svh, 172vw); height: var(--h); min-height: 480px; max-height: 880px; --w: 122vw; --y: calc(var(--h) * 0.42 - var(--w) * 0.31); }
   .hero-code span { font-stretch: 84%; font-size: calc(100vw * 0.92 / var(--em-s)); top: calc(200px + var(--w) * 0.075); }
   .hero-foot { flex-direction: column-reverse; align-items: stretch; padding-right: 0; }
   .hero-nav a { flex: 1 1 0; min-width: 0; height: 84px; padding-inline: 8px; font-size: 16px; justify-content: center; }
   .hero-nav a:first-child { padding-left: 8px; }
+  .hero-page { flex-wrap: wrap; }
+  .hero-page h1 { min-height: 72px; padding: 0 24px 0 var(--pad); font-size: min(30px, 7.6vw); }
+  .hero-page a { flex: 1 1 100%; height: 64px; font-size: 16px; }
   .hero-tabs { padding: 0 var(--pad) 14px; }
   .hero-tab { flex: 1 1 0; }
   .band > img { position: static; width: 100%; height: auto; aspect-ratio: 5 / 4; mask-image: linear-gradient(#000 76%, transparent); -webkit-mask-image: linear-gradient(#000 76%, transparent); }

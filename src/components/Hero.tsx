@@ -7,7 +7,11 @@ import { usePassed } from './usePassed';
 const STAY = 6500;
 const src = (id: string, w: number) => `/img/hero/${id}-${w}.webp`;
 
-export function Hero({ cars, children }: { cars: HeroCar[]; children: React.ReactNode }) {
+/**
+ * どのページにも出す最初の画面。左下の白い面に、トップは入口のボタン、他のページは英語のページ名を置く。
+ * jp は同じページ名の日本語。画面には出さず、読み上げと検索のために入れる
+ */
+export function Hero({ cars, title, jp, children }: { cars: HeroCar[]; title?: string; jp?: string; children?: React.ReactNode }) {
   const [now, setNow] = useState(0);
   const [ready, setReady] = useState(1);
   const [run, setRun] = useState(false);
@@ -60,7 +64,7 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
   };
 
   return (
-    <section className="hero on-dark" data-cover="cta" data-run={run} data-passed={passed} ref={section}>
+    <section className="hero on-dark" data-cover={children ? 'cta' : 'plain'} data-run={run} data-passed={passed} ref={section}>
       <div className="hero-stage" ref={letters}>
         {cars.slice(0, ready).map((c, i) => (
           <div key={c.id} className="hero-slide" data-on={i === now} aria-hidden={i !== now}>
@@ -90,7 +94,14 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
       </div>
 
       <div className="hero-foot" ref={foot}>
-        <nav className="hero-nav" aria-label="在庫車と買取">{children}</nav>
+        {title ? (
+          <div className="hero-page">
+            <h1><span lang="en">{title}</span><span className="vh">（{jp}）</span></h1>
+            {children}
+          </div>
+        ) : (
+          <nav className="hero-nav" aria-label="在庫車と買取">{children}</nav>
+        )}
         <div className="hero-tabs">
           {cars.map((c, i) => (
             <button

@@ -41,11 +41,12 @@ npm run dev        # http://localhost:3000
 | 買取の流れ・よくある質問 | `src/lib/buying.ts` |
 | お客様の声 | `src/lib/voices.ts` |
 | 納車写真 | `public/img/customers/` に連番（1280×960 の webp）で足し、`node scripts/customers.mjs` で縮小版を作って、`src/lib/store.ts` の枚数を直す。大きく見せる写真は `src/components/HandoverPhotos.tsx` の `BIG` |
-| トップの最初に出る車 | `src/lib/hero.ts` と `scripts/make-hero.py` |
+| 最初の画面の車 | `src/lib/hero.ts` と `scripts/make-hero.py` |
+| 各ページの英語の見出しと、最初に出る車 | 各ページの `page.tsx` にある `<Hero cars={heroFrom('型式')} title="英語" jp="日本語" />` |
 
-## トップの最初に出る車
+## 最初の画面の車
 
-在庫写真の壁と床だけを暗くした画像です（車の色や形は描き変えていません）。在庫とは連動しないので、車が売れても直す必要はありません。入れ替えるときは `scripts/make-hero.py` の先頭にある手順で画像を作り、`src/lib/hero.ts` に足してください。
+トップと各ページで同じ車の画像を使い、最初に出る車だけを変えています。在庫写真の壁と床だけを暗くした画像です（車の色や形は描き変えていません）。在庫とは連動しないので、車が売れても直す必要はありません。入れ替えるときは `scripts/make-hero.py` の先頭にある手順で画像を作り、`src/lib/hero.ts` に足してください。
 
 ## Instagram
 

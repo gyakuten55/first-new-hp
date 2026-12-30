@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import { Cover } from '@/components/Cover';
+import { Hero } from '@/components/Hero';
+import { Img } from '@/components/Img';
 import { Workshop } from '@/components/Workshop';
+import { heroFrom } from '@/lib/hero';
 import { SHOP, TEL_HREF } from '@/lib/shop';
 
 export const metadata: Metadata = {
@@ -23,7 +25,7 @@ const ROWS: [string, React.ReactNode][] = [
 export default function AboutPage() {
   return (
     <>
-      <Cover title="会社案内" photo={{ name: 'yard', widths: [900, 1700], ratio: 1700 / 1080, alt: '店の外観' }} focus="50% 78%" />
+      <Hero cars={heroFrom('KGC10')} title="COMPANY" jp="会社案内" />
       <section className="wrap sec cols first" id="company">
         <div className="stay">
           <h2>会社概要</h2>
@@ -34,18 +36,24 @@ export default function AboutPage() {
         </table>
       </section>
       <Workshop id="factory" />
-      <section className="duo flip" id="access">
-        <iframe
-          title="ファーストの地図"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          src={`https://maps.google.com/maps?q=${encodeURIComponent(SHOP.address)}&z=14&hl=ja&output=embed`}
-        />
-        <div>
-          <h2>アクセス</h2>
-          <p className="lead">〒{SHOP.zip}<br />{SHOP.address}</p>
-          <p>国道16号沿い。北総線 白井駅から車で約7分です。</p>
-          <div className="btns"><a className="btn" href={SHOP.map} target="_blank" rel="noopener noreferrer">地図を開く</a></div>
+      <section id="access">
+        <div className="scene">
+          <Img name="yard" widths={[900, 1700]} ratio={1700 / 1080} alt="店の外観" sizes="100vw" />
+          <div className="dock"><div className="dock-title"><h2>アクセス</h2></div></div>
+        </div>
+        <div className="wrap sec cols" style={{ paddingTop: 'clamp(24px, 2.4vw, 40px)' }}>
+          <div>
+            <p className="lead">〒{SHOP.zip}<br />{SHOP.address}</p>
+            <p style={{ margin: '12px 0 32px' }}>国道16号沿い。北総線 白井駅から車で約7分です。</p>
+            <div className="btns"><a className="btn" href={SHOP.map} target="_blank" rel="noopener noreferrer">地図を開く</a></div>
+          </div>
+          <iframe
+            className="map"
+            title="ファーストの地図"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            src={`https://maps.google.com/maps?q=${encodeURIComponent(SHOP.address)}&z=14&hl=ja&output=embed`}
+          />
         </div>
       </section>
     </>
