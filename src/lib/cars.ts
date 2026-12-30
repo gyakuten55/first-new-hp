@@ -1,6 +1,5 @@
 import data from '@/data/inventory.json';
 import shop from '@/data/shop.json';
-import studio from '@/data/studio.json';
 
 export interface Photo { no: string; place: string; caption: string }
 
@@ -43,10 +42,6 @@ export const REVIEWS: { rating: string; reviews: number; checked: string } = sho
 export const findCar = (id: string) => CARS.find((c) => c.id === id);
 
 export const photoSrc = (car: Pick<Car, 'id'>, no: string, small = false) => `/cars/${car.id}/${no}${small ? '-s' : ''}.webp`;
-/** 壁と床を暗くした画像。scripts/make-studio.py がまだ作っていない車は元の写真を使う */
-export const hasStudio = (car: Pick<Car, 'id'>) => car.id in studio;
-export const coverSrc = (car: Car, small = false) =>
-  hasStudio(car) ? `/cars/${car.id}/studio${small ? '-s' : ''}.webp` : photoSrc(car, car.photos[0].no, small);
 export const carHref = (car: Pick<Car, 'id'>) => `/inventory/${car.id}`;
 
 export const isPriced = (car: Car) => /^\d/.test(car.price.total);

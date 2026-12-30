@@ -250,7 +250,7 @@ async function main() {
   if (shop) await fs.writeFile(SHOP_FILE, `${JSON.stringify({ ...shop, checked: today }, null, 1)}\n`);
 
   // 売れた車・使わなくなった写真を消す（放置するとリポジトリが太り続ける）
-  const keep = new Map(result.map((c) => [c.id, new Set(['studio.webp', 'studio-s.webp', ...c.photos.flatMap((p) => [`${p.no}.webp`, `${p.no}-s.webp`])])]));
+  const keep = new Map(result.map((c) => [c.id, new Set(c.photos.flatMap((p) => [`${p.no}.webp`, `${p.no}-s.webp`]))]));
   let removed = 0;
   for (const dir of existsSync(PHOTO_DIR) ? await fs.readdir(PHOTO_DIR) : []) {
     const full = path.join(PHOTO_DIR, dir);

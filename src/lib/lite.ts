@@ -1,4 +1,4 @@
-import { type Car, CARS, coverSrc, isPriced } from './cars';
+import { type Car, CARS, isPriced, photoSrc } from './cars';
 
 /** 一覧やトップの部品に渡す、写真や説明文を除いた軽い形 */
 export interface CarLite {
@@ -44,7 +44,7 @@ export const toLite = (c: Car): CarLite => ({
   repaired: c.repaired,
   inspection: c.inspection,
   since: c.since,
-  photo: coverSrc(c, true),
+  photo: photoSrc(c, c.photos[0].no, true),
 });
 
 export const LITE: CarLite[] = CARS.map(toLite);

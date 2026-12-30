@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { CarItem } from '@/components/CarItem';
 import { Gallery } from '@/components/Gallery';
 import { Price } from '@/components/Price';
-import { CARS, coverSrc, findCar, hasStudio, isPriced, jpDate, kmText, photoSrc, tidy, UPDATED, type Car } from '@/lib/cars';
+import { CARS, findCar, isPriced, jpDate, kmText, photoSrc, tidy, UPDATED, type Car } from '@/lib/cars';
 import { LITE } from '@/lib/lite';
 import { SHOP, TEL_HREF } from '@/lib/shop';
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${title(car)}（${car.year}年・${car.mission}）`,
     description: `${title(car)}。${car.year}年式、走行${kmText(car)}、${car.mission}、${car.color}。${price}。千葉県白井市のスポーツカー専門店ファーストの在庫車です。`,
     alternates: { canonical: `/inventory/${car.id}` },
-    openGraph: { images: [coverSrc(car)] },
+    openGraph: { images: [photoSrc(car, car.photos[0].no)] },
   };
 }
 
@@ -92,7 +92,6 @@ export default async function CarPage({ params }: Props) {
     alt: `${car.model}${p.place && p.place !== '未設定' ? `の${p.place}` : ''}`,
     text: tidy(p.caption),
   }));
-  if (hasStudio(car)) photos.unshift({ src: coverSrc(car), small: coverSrc(car, true), alt: car.model, text: '背景を暗く加工した写真です。' });
 
   return (
     <>

@@ -2,7 +2,7 @@ import { CARS, carHref, isPriced, kmText } from './cars';
 
 /**
  * トップの最初に出る車。店の在庫写真の壁と床だけを暗くしたもので、車の色や形は変えていない。
- * 画像は scripts/make-studio.py --hero が public/img/hero/ に作る（<id>-2000.webp / <id>-1100.webp / <id>-mask.webp）。
+ * 画像は scripts/make-hero.py が public/img/hero/ に作る（<id>-2000.webp / <id>-1100.webp / <id>-mask.webp）。
  * mask は車の形を抜いた型で、型式の文字を車の後ろに回すために使う。
  * 売れた車は「ご成約済み」と表示し、在庫中の車を先に出す。
  * em は文字列の幅（字の大きさ 1 に対する比。広い画面用とスマホ用）で、どの型式も画面の幅いっぱいに揃えるための値。

@@ -38,9 +38,10 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
     if (!window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
     let id = 0;
     const move = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return; // 指で触ったときは、ずれたまま戻らなくなる
       cancelAnimationFrame(id);
       id = requestAnimationFrame(() => {
-        const x = (e.clientX / window.innerWidth - 0.5) * -26;
+        const x = (window.innerWidth / 2 - e.clientX) * 0.018;
         letters.current?.style.setProperty('--shift', `${x.toFixed(1)}px`);
       });
     };
