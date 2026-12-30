@@ -1,0 +1,18 @@
+ad-first.jp.		300	IN	A	59.106.59.205
+ad-first.jp.		300	IN	MX	10 mail.ad-first.jp.
+ad-first.jp.		300	IN	TXT	"v=spf1 include:spf.xb-test819.awk.jp include:spf2.xb-test819.awk.jp ~all"
+ad-first.jp.		300	IN	NS	ns01.xbit.jp.
+ad-first.jp.		300	IN	NS	ns.ad-first.jp.
+;; connection timed out; no servers could be reached
+www.ad-first.jp.	300	IN	CNAME	ad-first.jp.
+www.ad-first.jp.	300	IN	CNAME	ad-first.jp.
+www.ad-first.jp.	300	IN	CNAME	ad-first.jp.
+ad-first.jp.		300	IN	MX	10 mail.ad-first.jp.
+www.ad-first.jp.	300	IN	CNAME	ad-first.jp.
+ad-first.jp.		300	IN	TXT	"v=spf1 include:spf.xb-test819.awk.jp include:spf2.xb-test819.awk.jp ~all"
+www.ad-first.jp.	300	IN	CNAME	ad-first.jp.
+ad-first.jp.		300	IN	NS	ns.ad-first.jp.
+ad-first.jp.		300	IN	NS	ns01.xbit.jp.
+www.ad-first.jp.	300	IN	CNAME	ad-first.jp.
+mail.ad-first.jp.	300	IN	A	59.106.59.205
+ns.ad-first.jp.		300	IN	A	59.106.59.205

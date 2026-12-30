@@ -1,0 +1,33 @@
+{
+  "name": "first-new-hp",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types \"tests/*.test.mjs\"",
+    "fetch-inventory": "node scripts/fetch-inventory.mjs"
+  },
+  "dependencies": {
+    "next": "^16.3.7",
+    "nodemailer": "^10.0.10",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "cheerio": "^1.2.0",
+    "eslint": "^9",
+    "eslint-config-next": "^16.3.7",
+    "sharp": "^0.34.0",
+    "typescript": "^5"
+  }
+}

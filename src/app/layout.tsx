@@ -1,0 +1,57 @@
+import type { Metadata, Viewport } from 'next';
+import { Anybody, Archivo, Zen_Kaku_Gothic_New } from 'next/font/google';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { QuickBar } from '@/components/QuickBar';
+import { SHOP } from '@/lib/shop';
+import './globals.css';
+
+const en = Archivo({ variable: '--f-en', subsets: ['latin'], axes: ['wdth'], display: 'swap' });
+/* トップの車の後ろに立つ、型式の文字だけに使う */
+const code = Anybody({ variable: '--f-code', subsets: ['latin'], axes: ['wdth'], display: 'swap' });
+const jp = Zen_Kaku_Gothic_New({ variable: '--f-jp', weight: ['400', '500'], preload: false, display: 'swap' });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SHOP.url),
+  title: { default: '株式会社ファースト｜千葉のスポーツカー専門店・販売と買取', template: '%s｜スポーツカー専門店ファースト' },
+  description:
+    '千葉県白井市、国道16号沿いのスポーツカー専門店。RX-7、シルビア、インプレッサ、ロードスターなど国産スポーツカーの在庫を毎日更新。買取は全国無料で出張査定します。',
+  openGraph: { type: 'website', locale: 'ja_JP', siteName: SHOP.name, images: [{ url: '/img/og.jpg', width: 1200, height: 630 }] },
+  twitter: { card: 'summary_large_image' },
+};
+
+export const viewport: Viewport = { themeColor: '#0c0d0e' };
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoDealer',
+  name: SHOP.name,
+  alternateName: SHOP.tradeName,
+  url: SHOP.url,
+  telephone: SHOP.tel,
+  faxNumber: SHOP.fax,
+  image: `${SHOP.url}/img/og.jpg`,
+  address: { '@type': 'PostalAddress', postalCode: SHOP.zip, addressRegion: '千葉県', addressLocality: '白井市', streetAddress: '木831-11', addressCountry: 'JP' },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '10:00',
+    closes: '19:00',
+  },
+  sameAs: [SHOP.instagramSales, SHOP.instagramBuying, SHOP.carsensor],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="ja" className={`${en.variable} ${code.variable} ${jp.variable}`}>
+      <body>
+        <a className="skip" href="#main">本文へ</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <QuickBar />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }} />
+      </body>
+    </html>
+  );
+}
