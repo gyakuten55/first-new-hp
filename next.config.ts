@@ -27,6 +27,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // 確認用の *.vercel.app を検索結果に出さない。本番ドメインには付かない
+        source: '/:path*',
+        has: [{ type: 'host', value: '.*\\.vercel\\.app' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+      {
         source: '/:dir(cars|img)/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }],
       },

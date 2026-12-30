@@ -49,5 +49,6 @@ npm run dev        # http://localhost:3000
 
 ## 旧サイトからの切り替え
 
+- 確認用の `*.vercel.app` は検索結果に出ない設定です（`next.config.ts`）。本番ドメインでは自動で外れます
 - 旧 URL（`.html`、`/rental` など）は `next.config.ts` で新しいページへ転送します
 - DNS の変更依頼文と変更前の控えは `docs/migration/` にあります。メールは XBIT のまま使います
