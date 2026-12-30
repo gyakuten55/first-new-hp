@@ -32,9 +32,9 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
     return () => clearTimeout(t);
   }, [run, now, cars.length]);
 
-  // スマホ下の連絡バーは、最初の画面を過ぎてから出す（globals.css の .quick）
+  // 2つの入口が上のヘッダーに届く前に、ヘッダーを白へ替え、スマホ下の連絡バーを出す（globals.css の .head と .quick）
   useEffect(() => {
-    const seen = new IntersectionObserver(([e]) => setPassed(!e.isIntersecting), { rootMargin: '-76px 0px 0px 0px' });
+    const seen = new IntersectionObserver(([e]) => setPassed(!e.isIntersecting), { rootMargin: '-200px 0px 0px 0px' });
     if (section.current) seen.observe(section.current);
     return () => seen.disconnect();
   }, []);
