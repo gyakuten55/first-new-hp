@@ -54,7 +54,7 @@ export default function KaitoriPage() {
           <section>
             <h3>LINE</h3>
             <p className="sub" style={{ marginBottom: 16 }}>車の写真を送って相談できます。</p>
-            <a className="btn line" href={SHOP.line} target="_blank" rel="noopener noreferrer">LINEを開く</a>
+            <a className="btn" href={SHOP.line} target="_blank" rel="noopener noreferrer">LINEを開く</a>
           </section>
         </div>
       </div>

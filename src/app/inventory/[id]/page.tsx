@@ -107,9 +107,9 @@ export default async function CarPage({ params }: Props) {
             {spec.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
           <div className="btns">
-            <Link className="btn" href={`/contact?car=${car.id}`}>この車について問い合わせる</Link>
-            <a className="btn line half" href={TEL_HREF}>{SHOP.tel}</a>
-            <a className="btn line half" href={SHOP.line} target="_blank" rel="noopener noreferrer">LINE</a>
+            <Link className="btn solid" href={`/contact?car=${car.id}`}>この車について問い合わせる</Link>
+            <a className="btn half" href={TEL_HREF}>{SHOP.tel}</a>
+            <a className="btn half" href={SHOP.line} target="_blank" rel="noopener noreferrer">LINE</a>
           </div>
           <p className="note" style={{ marginTop: 16 }}>
             {jpDate(UPDATED)}現在の情報です。<a href={car.url} target="_blank" rel="noopener noreferrer">カーセンサーの掲載ページ</a>

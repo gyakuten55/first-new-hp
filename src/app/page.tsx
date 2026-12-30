@@ -11,9 +11,10 @@ import { handover } from '@/lib/store';
 export default function Home() {
   return (
     <>
+      <h1 className="vh">スポーツカー専門店ファースト</h1>
       <Hero cars={HERO}>
-        <h1>千葉県白井市のスポーツカー専門店</h1>
-        <Link className="btn" href="/inventory">在庫車を見る</Link>
+        <Link className="go" href="/inventory">在庫車一覧</Link>
+        <Link className="go" href="/kaitori#form">無料買取査定</Link>
       </Hero>
 
       <section className="wrap sec" style={{ paddingTop: 'clamp(72px, 9vw, 144px)' }}>
@@ -29,8 +30,8 @@ export default function Home() {
           <h2>買取</h2>
           <p style={{ margin: '18px 0 32px' }}>出張査定は全国無料です。車検切れの車も、ローンが残っている車も買い取ります。社外パーツや整備記録も査定に含めます。</p>
           <div className="btns">
-            <Link className="btn" href="/kaitori#form">無料査定</Link>
-            <Link className="btn line" href="/kaitori">買取について</Link>
+            <Link className="btn" href="/kaitori#form">無料買取査定</Link>
+            <Link className="btn" href="/kaitori">買取について</Link>
           </div>
         </div>
         <Img className="photo" name="carrier" widths={[900, 1478]} ratio={1478 / 1108} alt="積載車に載せたAE86トレノ" sizes="(max-width: 860px) 90vw, 55vw" />
@@ -54,8 +55,8 @@ export default function Home() {
             <h2>店舗案内</h2>
             <p style={{ margin: '18px 0 32px' }}>国道16号沿い、展示場に150台以上あります。認証工場を併設し、整備とカスタムも店内で行っています。</p>
             <div className="btns">
-              <a className="btn line" href={SHOP.map} target="_blank" rel="noopener noreferrer">地図を開く</a>
-              <Link className="btn line" href="/contact">お問い合わせ</Link>
+              <a className="btn" href={SHOP.map} target="_blank" rel="noopener noreferrer">地図を開く</a>
+              <Link className="btn" href="/contact">お問い合わせ</Link>
             </div>
           </div>
           <dl className="spec" style={{ margin: 0 }}>

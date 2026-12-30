@@ -1,9 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { HeroCar } from '@/lib/hero';
-import { Price } from './Price';
 
 const STAY = 6500;
 const src = (id: string, w: number) => `/img/hero/${id}-${w}.webp`;
@@ -12,8 +10,9 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
   const [now, setNow] = useState(0);
   const [ready, setReady] = useState(1);
   const [run, setRun] = useState(false);
+  const [passed, setPassed] = useState(false);
   const letters = useRef<HTMLDivElement>(null);
-  const car = cars[now];
+  const section = useRef<HTMLElement>(null);
 
   // 1 枚目を出し終えてから残りを読み込み、そのあとで動かし始める
   useEffect(() => {
@@ -32,6 +31,13 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
     }, STAY);
     return () => clearTimeout(t);
   }, [run, now, cars.length]);
+
+  // スマホ下の連絡バーは、最初の画面を過ぎてから出す（globals.css の .quick）
+  useEffect(() => {
+    const seen = new IntersectionObserver(([e]) => setPassed(!e.isIntersecting), { rootMargin: '0px 0px -60% 0px' });
+    if (section.current) seen.observe(section.current);
+    return () => seen.disconnect();
+  }, []);
 
   // 壁の文字と車の距離を、ポインターの動きでわずかに見せる
   useEffect(() => {
@@ -58,16 +64,8 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
     setNow(i);
   };
 
-  const info = (
-    <>
-      <b className="name">{car.name}</b>
-      <small>{car.spec}</small>
-      {car.href ? <Price value={car.price} /> : <p className="price">ご成約済み</p>}
-    </>
-  );
-
   return (
-    <section className="hero" data-run={run}>
+    <section className="hero" data-run={run} data-passed={passed} ref={section}>
       <div className="hero-stage" ref={letters}>
         {cars.slice(0, ready).map((c, i) => (
           <div key={c.id} className="hero-slide" data-on={i === now} aria-hidden={i !== now}>
@@ -97,10 +95,6 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
       </div>
 
       <div className="hero-foot">
-        <div className="wrap hero-text">
-          <div>{children}</div>
-          <div className="hero-car">{car.href ? <Link href={car.href}>{info}</Link> : <div>{info}</div>}</div>
-        </div>
         <div className="wrap hero-tabs">
           {cars.map((c, i) => (
             <button
@@ -116,6 +110,7 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
             <svg viewBox="0 0 10 12" aria-hidden="true"><path d={run ? 'M0 0h3v12H0zM7 0h3v12H7z' : 'M0 0l10 6-10 6z'} /></svg>
           </button>
         </div>
+        <nav className="hero-nav" aria-label="在庫車と買取">{children}</nav>
       </div>
     </section>
   );

@@ -34,7 +34,7 @@ export default function CareersPage() {
           <p style={{ margin: '18px 0 32px' }}>ご応募、ご質問はフォームまたはお電話で受け付けています。</p>
           <div className="btns">
             <Link className="btn" href="/contact">応募フォーム</Link>
-            <a className="btn line" href={TEL_HREF}>{SHOP.tel}</a>
+            <a className="btn" href={TEL_HREF}>{SHOP.tel}</a>
           </div>
         </div>
         <table className="table">

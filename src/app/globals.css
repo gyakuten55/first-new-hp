@@ -53,16 +53,21 @@ b, strong, th { font-weight: 500; }
 .skip:focus { left: 0; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+.go::after, .btn:not(.solid)::after { content: ""; flex: none; width: 8px; height: 8px; margin-right: 3px; border: solid currentColor; border-width: 1px 1px 0 0; transform: rotate(45deg); transition: transform 0.25s; }
+.go:hover::after, .btn:not(.solid):hover::after { transform: translateX(5px) rotate(45deg); }
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 32px;
-  background: var(--fg); color: var(--bg); border: 1px solid var(--fg); border-radius: 0;
-  font-weight: 500; font-size: 14px; line-height: 1.5; text-decoration: none; text-align: center; transition: background-color 0.2s, color 0.2s;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex: 0 1 240px; min-height: 60px;
+  background: none; color: var(--fg); border: 0; border-bottom: 1px solid rgb(255 255 255 / 0.32); border-radius: 0; padding: 0;
+  font-weight: 500; font-size: 16px; line-height: 1.5; text-align: left; text-decoration: none; transition: border-color 0.25s;
 }
-.btn:hover { background: transparent; color: var(--fg); }
-.btn.line { background: transparent; color: var(--fg); border-color: rgb(255 255 255 / 0.4); }
-.btn.line:hover { background: var(--fg); color: var(--bg); }
+.btn:hover { border-color: #fff; }
+.btn[href^="tel"]::after { display: none; }
+.btn.more { width: 240px; margin-inline: auto; }
+.btn.more::after, .btn.more:hover::after { transform: translateY(-3px) rotate(135deg); }
+.btn.solid { justify-content: center; min-height: 64px; background: var(--fg); color: var(--bg); border: 0; transition: background-color 0.25s; }
+.btn.solid:hover { background: #fff; }
 .btn:disabled { opacity: 0.5; cursor: progress; }
-.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btns { display: flex; flex-wrap: wrap; gap: 0 40px; }
 
 .page-head { padding-block: clamp(56px, 7vw, 112px) clamp(36px, 4vw, 64px); }
 .page-head p { margin-top: 14px; color: var(--sub); max-width: 46em; }
@@ -86,13 +91,15 @@ b, strong, th { font-weight: 500; }
 .quick { display: none; }
 
 /* ---------- トップの最初の画面 ---------- */
-.hero { position: relative; overflow: hidden; height: calc(100svh - var(--head)); min-height: 600px; max-height: 1180px; --w: max(min(100vw, 172svh), 1000px); --y: calc((100svh - var(--head)) * 0.44 - var(--w) * 0.4); }
+.hero { position: relative; overflow: hidden; height: calc(100svh - var(--head)); min-height: 600px; max-height: 1180px; --w: max(min(100vw, 158svh), 1000px); --y: calc((100svh - var(--head)) * 0.44 - var(--w) * 0.4); }
 .hero-stage { position: absolute; left: 50%; width: var(--w); height: calc(var(--w) * 0.75); margin-left: calc(var(--w) * -0.5); top: var(--y); }
 .hero-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 1.1s ease, visibility 0s 1.1s; }
 .hero-slide[data-on="true"] { opacity: 1; visibility: visible; transition: opacity 1.1s ease; }
 .hero-slide img { position: absolute; inset: 0; width: 100%; height: 100%; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 95%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 95%, transparent); }
 .hero-code { /* 車の形を抜いた型（下）と、型より上に続く壁（上 200px）を足して、文字を車の後ろに回す */
   position: absolute; inset: -200px 0 0; overflow: hidden;
+  /* 車以外（壁と床）だけを、上と左右で背景色に溶かす */
+  background: linear-gradient(var(--bg) calc(200px - var(--y)), transparent calc(200px - var(--y) + var(--w) * 0.26)), linear-gradient(90deg, var(--bg) 1%, transparent 24%, transparent 78%, var(--bg) 99%);
   mask-image: linear-gradient(#000, #000), var(--mask); mask-repeat: no-repeat; mask-position: top, bottom; mask-size: 100% 202px, 100% calc(var(--w) * 0.75);
   -webkit-mask-image: linear-gradient(#000, #000), var(--mask); -webkit-mask-repeat: no-repeat; -webkit-mask-position: top, bottom; -webkit-mask-size: 100% 202px, 100% calc(var(--w) * 0.75);
 }
@@ -102,12 +109,6 @@ b, strong, th { font-weight: 500; }
   font-size: calc(var(--w) * 0.93 / var(--em)); letter-spacing: -0.01em;
 }
 .hero-foot { position: absolute; inset: auto 0 0; }
-.hero-text { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; padding-bottom: 28px; }
-.hero h1 { font-size: 15px; font-weight: 400; margin-bottom: 18px; }
-.hero-car { text-align: right; line-height: 1.7; }
-.hero-car a { text-decoration: none; display: block; }
-.hero-car .name { display: block; font-size: 16px; }
-.hero-car small { font-size: 14px; color: #c6c8ca; }
 .hero-tabs { display: flex; align-items: center; gap: 8px; padding-bottom: 18px; }
 .hero-tabs button { background: none; border: 0; padding: 0; height: 32px; }
 .hero-tab { position: relative; flex: 1 1 0; }
@@ -119,6 +120,11 @@ b, strong, th { font-weight: 500; }
 @keyframes run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .hero-pause { flex: none; width: 32px; display: grid; place-items: center end; }
 .hero-pause svg { width: 10px; height: 12px; fill: #fff; }
+.hero-nav { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg); border-block: 1px solid var(--line); --edge: max(var(--pad), calc(100% - 760px + var(--pad))); }
+.hero-nav a { display: flex; align-items: center; justify-content: space-between; height: 104px; padding-inline: var(--edge) clamp(24px, 3vw, 56px); font-size: 22px; font-weight: 500; text-decoration: none; transition: background-color 0.25s, color 0.25s; }
+.hero-nav a + a { padding-inline: clamp(24px, 3vw, 56px) var(--edge); border-left: 1px solid var(--line); }
+.hero-nav a:hover { background: var(--fg); color: var(--bg); }
+.hero-nav .go::after { width: 10px; height: 10px; }
 
 /* ---------- 車の一覧 ---------- */
 .cars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(48px, 5vw, 80px) clamp(20px, 2.6vw, 44px); }
@@ -137,7 +143,6 @@ b, strong, th { font-weight: 500; }
 .price { white-space: nowrap; line-height: 1.4; font-size: 13px; }
 
 .price .lbl { display: block; font-size: 11px; color: var(--sub); line-height: 1.9; }
-.hero-car .price .lbl { display: inline; margin-right: 8px; }
 .price b { font-size: 24px; letter-spacing: 0; margin-right: 3px; }
 
 /* ---------- 在庫の絞り込み ---------- */
@@ -167,7 +172,8 @@ select option { background: #fff; color: #111; }
 .panel .price { margin: 24px 0 6px; font-size: 15px; }
 .panel .price b { font-size: clamp(36px, 3.2vw, 48px); line-height: 1.2; }
 .panel .btns .btn { flex: 1 1 100%; }
-.panel .btns .half { flex: 1 1 40%; padding-inline: 10px; }
+.panel .btns { gap: 8px 24px; }
+.panel .btns .half { flex: 1 1 40%; }
 .spec { margin: 28px 0; border-top: 1px solid var(--line); }
 .spec div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.7; }
 .spec dt { color: var(--sub); }
@@ -243,7 +249,7 @@ select option { background: #fff; color: #111; }
 .agree input { width: 20px; height: 20px; margin: 4px 0 0; accent-color: #fff; flex: none; }
 .trap { position: absolute; left: -9999px; }
 .form-error { color: #ff8f8f; }
-.form .btn { min-height: 60px; width: 100%; font-size: 15px; }
+.form .btn { width: 100%; }
 .about-car { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: center; font-size: 14px; line-height: 1.8; }
 .aside { display: grid; gap: 40px; font-size: 15px; }
 .aside h2, .aside h3 { font-size: 15px; }
@@ -274,14 +280,12 @@ select option { background: #fff; color: #111; }
   .head-logo { width: 112px; }
   .cols, .cols.main, .detail { grid-template-columns: minmax(0, 1fr); }
 
-  .hero { height: calc(100svh - var(--head) - 56px); min-height: 520px; max-height: 820px; --w: 118vw; --y: calc((100svh - var(--head)) * 0.28 - var(--w) * 0.33); }
+  .hero { height: calc(100svh - var(--head)); min-height: 440px; max-height: 820px; --w: 118vw; --y: calc((100svh - var(--head)) * 0.41 - var(--w) * 0.33); }
   .hero-code span { font-stretch: 84%; font-size: calc(100vw * 0.92 / var(--em-s)); top: calc(200px + var(--w) * 0.075); }
-  .hero-text { flex-direction: column-reverse; align-items: stretch; gap: 22px; padding-bottom: 14px; }
-  .hero h1 { font-size: 13px; margin-bottom: 14px; color: #c6c8ca; }
-  .hero .btn { width: 100%; }
-  .hero-car { text-align: left; }
-  .hero-car a, .hero-car > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 12px; }
-  .hero-car .price { grid-column: 2; grid-row: 1 / span 2; text-align: right; }
+  .hero-nav a { height: 80px; font-size: 16px; padding-inline: var(--pad) 16px; }
+  .hero-nav a + a { padding-inline: 16px var(--pad); }
+  .hero-nav .go::after { width: 8px; height: 8px; }
+  .btn { flex: 1 1 100%; }
 
   .detail { padding-top: 0; }
   .gal { margin-inline: calc(var(--pad) * -1); }
@@ -293,9 +297,10 @@ select option { background: #fff; color: #111; }
   .voices { columns: 1; }
   .steps li { grid-template-columns: minmax(0, 1fr); }
 
-  .quick { position: fixed; inset: auto 0 0; z-index: 40; height: 56px; display: grid; grid-template-columns: 1fr 1fr 1fr; background: var(--bg); border-top: 1px solid var(--line); }
-  .quick a { display: grid; place-items: center; font-size: 13px; text-decoration: none; }
-  .quick a:last-child { background: var(--fg); color: var(--bg); font-weight: 500; }
+  .quick { position: fixed; inset: auto 0 0; z-index: 40; height: 56px; display: grid; grid-template-columns: 1fr 1fr 1fr; background: var(--bg); border-top: 1px solid var(--line); transition: transform 0.3s, visibility 0.3s; }
+  .quick a { display: grid; place-items: center; font-size: 14px; text-decoration: none; }
+  .quick a + a { border-left: 1px solid var(--line); }
+  body:has(.hero:not([data-passed="true"])) .quick { transform: translateY(100%); visibility: hidden; }
 }
 
 @media (max-width: 600px) {

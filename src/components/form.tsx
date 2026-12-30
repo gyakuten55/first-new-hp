@@ -75,7 +75,7 @@ export function Send({ sending, error, children }: { sending: boolean; error: st
   return (
     <div>
       <p className="form-error" role="alert" hidden={!error} style={{ marginBottom: 18 }}>{error}</p>
-      <button type="submit" className="btn" disabled={sending}>{sending ? '送信しています…' : children}</button>
+      <button type="submit" className="btn solid" disabled={sending}>{sending ? '送信しています…' : children}</button>
     </div>
   );
 }
