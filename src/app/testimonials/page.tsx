@@ -3,7 +3,7 @@ import { HandoverPhotos } from '@/components/HandoverPhotos';
 import { Hero } from '@/components/Hero';
 import { heroFrom } from '@/lib/hero';
 import { jpDate, REVIEWS } from '@/lib/cars';
-import { SHOP } from '@/lib/shop';
+import { pageName, SHOP } from '@/lib/shop';
 import { HANDOVERS } from '@/lib/store';
 import { VOICES } from '@/lib/voices';
 
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function TestimonialsPage() {
   return (
     <>
-      <Hero cars={heroFrom('RPS13')} title="OWNERS" jp="納車写真とお客様の声" />
+      <Hero cars={heroFrom('RPS13')} {...pageName('/testimonials')} />
       <div className="page-head wrap wide">
         <h2>納車写真</h2>
         <p>カーセンサーのクチコミ評価 <b className="score">{REVIEWS.rating}</b>（{REVIEWS.reviews}件、{jpDate(REVIEWS.checked)}現在）<br /><a href={SHOP.carsensorReviews} target="_blank" rel="noopener noreferrer">クチコミを読む</a></p>

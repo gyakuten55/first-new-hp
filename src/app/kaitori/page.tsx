@@ -6,6 +6,7 @@ import { Ledger } from '@/components/Ledger';
 import { Reach } from '@/components/Reach';
 import { FAQ, STEPS } from '@/lib/buying';
 import { heroFrom } from '@/lib/hero';
+import { pageName } from '@/lib/shop';
 import { BUYING } from '@/lib/store';
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ const ld = {
 export default function KaitoriPage() {
   return (
     <>
-      <Hero cars={heroFrom('AE86')} title="SELL YOUR CAR" jp="買取">
+      <Hero cars={heroFrom('AE86')} {...pageName('/kaitori')}>
         <a href="#form">無料買取査定</a>
       </Hero>
 

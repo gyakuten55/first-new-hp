@@ -410,14 +410,28 @@ body:has([data-cover="cta"]:not([data-passed="true"])) .head-tel { margin-right:
 .band .wrap { position: relative; display: grid; align-content: center; min-height: clamp(520px, 46vw, 760px); }
 .band .wrap > * { max-width: 25em; }
 
-.foot { padding-block: clamp(56px, 6vw, 96px) 40px; font-size: 14px; }
-.foot-cols { display: grid; grid-template-columns: minmax(0, 2fr) auto auto; gap: 40px clamp(48px, 8vw, 140px); }
-.foot-logo { width: 150px; margin-bottom: 26px; }
-.foot-tel { font-size: 22px; font-weight: 600; text-decoration: none; }
+.foot { padding-block: clamp(64px, 7vw, 112px) 32px; font-size: 14px; }
+.foot a { text-decoration: none; }
+.foot-cols { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px clamp(40px, 7vw, 120px); align-items: start; }
+.foot-tel { display: block; width: fit-content; margin-top: -0.22em; font-size: clamp(34px, 3.6vw, 56px); line-height: 1.2; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
 .foot p { color: var(--sub); }
-.foot nav a { display: block; width: fit-content; padding: 4px 0; color: var(--sub); text-decoration: none; }
-.foot nav a:hover { color: var(--fg); }
-.foot-legal { margin-top: 56px; font-size: 12px; }
+.foot-shop p { margin-top: 10px; }
+.foot-shop p + p { margin-top: 24px; }
+.foot-shop p a { display: inline-block; padding-block: 7px; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+.foot-shop p a:hover { color: var(--fg); }
+/* ページの一覧。英語名は各ページの最初の画面と同じ書体 */
+.foot-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(24px, 3vw, 56px); }
+.foot-nav a { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 22px 0 20px; border-top: 1px solid var(--line); }
+.foot-nav a::before { content: ""; position: absolute; inset: -1px 0 auto; height: 3px; background: var(--red); transform: scaleX(0); transform-origin: right; transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1); }
+.foot-nav a:hover::before { transform: none; transform-origin: left; }
+.foot-nav span { font-family: var(--f-code), sans-serif; font-weight: 800; font-stretch: 130%; font-size: clamp(16px, 1.45vw, 22px); line-height: 1.3; letter-spacing: 0; white-space: nowrap; }
+.foot-nav small { font-size: 13px; color: var(--sub); white-space: nowrap; }
+.foot-logo { display: block; margin: clamp(64px, 8vw, 128px) var(--pad) clamp(28px, 3vw, 44px); }
+.foot-logo svg { width: 100%; }
+.foot-end { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px; font-size: 12px; }
+.foot-end nav { display: flex; flex-wrap: wrap; gap: 4px 28px; }
+.foot-end a { padding-block: 4px; color: var(--sub); }
+.foot-end a:hover { color: var(--fg); }
 
 @media (max-width: 1240px) {
   .head-logo { width: 148px; }
@@ -442,7 +456,11 @@ body:has([data-cover="cta"]:not([data-passed="true"])) .head-tel { margin-right:
 @media (max-width: 860px) {
   :root { --head: 64px; }
   body { font-size: 15px; }
-  .foot { padding-bottom: 100px; }
+  .foot { padding-block: 56px 92px; }
+  .foot-cols { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .foot-end { flex-direction: column-reverse; align-items: flex-start; gap: 20px; }
+  .foot-end nav { gap: 0 24px; font-size: 13px; }
+  .foot-end a { padding-block: 9px; }
   .head-logo { width: 124px; }
   .cols, .cols.main, .detail, .duo, .split { grid-template-columns: minmax(0, 1fr); }
   .stay, .split-info > div { position: static; }
@@ -495,8 +513,9 @@ body:has([data-cover="cta"]:not([data-passed="true"])) .head-tel { margin-right:
   .filters select { padding-inline: 12px 28px; background-position: right 10px center; }
   .form fieldset { grid-template-columns: minmax(0, 1fr); }
   .table th { width: 6.4em; }
-  .foot-cols { grid-template-columns: 1fr 1fr; }
-  .foot-main { grid-column: 1 / -1; }
+  .foot-nav { grid-template-columns: minmax(0, 1fr); }
+  .foot-nav a { padding: 16px 0 14px; }
+  .foot-nav span { font-size: 18px; }
   .head-tel { display: none; }
   .head-btn { margin-left: auto; }
   .ledger .old { display: none; }

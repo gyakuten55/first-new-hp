@@ -42,7 +42,7 @@ npm run dev        # http://localhost:3000
 | お客様の声 | `src/lib/voices.ts` |
 | 納車写真 | `public/img/customers/` に連番（1280×960 の webp）で足し、`node scripts/customers.mjs` で縮小版を作って、`src/lib/store.ts` の枚数を直す。大きく見せる写真は `src/components/HandoverPhotos.tsx` の `BIG` |
 | 最初の画面の車 | `src/lib/hero.ts` と `scripts/make-hero.py` |
-| 各ページの英語の見出しと、最初に出る車 | 各ページの `page.tsx` にある `<Hero cars={heroFrom('型式')} title="英語" jp="日本語" />` |
+| 各ページの英語の見出しと、最初に出る車 | 名前は `src/lib/shop.ts` の `NAV`（フッターにも出る）。車は各ページの `page.tsx` にある `heroFrom('型式')` |
 
 ## 最初の画面の車
 

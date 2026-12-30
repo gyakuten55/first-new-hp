@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Hero } from '@/components/Hero';
 import { Img } from '@/components/Img';
 import { heroFrom } from '@/lib/hero';
-import { SHOP, TEL_HREF } from '@/lib/shop';
+import { pageName, SHOP, TEL_HREF } from '@/lib/shop';
 
 export const metadata: Metadata = {
   title: '採用情報',
@@ -25,7 +25,7 @@ const ROWS: [string, string][] = [
 export default function CareersPage() {
   return (
     <>
-      <Hero cars={heroFrom('CT9A')} title="RECRUIT" jp="採用情報" />
+      <Hero cars={heroFrom('CT9A')} {...pageName('/careers')} />
       <section className="duo first">
         <Img name="staff" widths={[800, 1400]} ratio={1477 / 1108} alt="ファーストのスタッフ" sizes="(max-width: 860px) 100vw, 50vw" />
         <div>

@@ -19,10 +19,18 @@ export const SHOP = {
 
 export const TEL_HREF = `tel:${SHOP.tel}`;
 
+/** ページの名前。en は最初の画面の見出しとフッターに出す英語名 */
 export const NAV = [
-  { href: '/inventory', label: '在庫車' },
-  { href: '/kaitori', label: '買取' },
-  { href: '/testimonials', label: '納車写真' },
-  { href: '/about', label: '会社案内' },
-  { href: '/careers', label: '採用情報' },
+  { href: '/inventory', label: '在庫車', en: 'STOCK' },
+  { href: '/kaitori', label: '買取', en: 'SELL YOUR CAR' },
+  { href: '/testimonials', label: '納車写真', en: 'OWNERS' },
+  { href: '/about', label: '会社案内', en: 'COMPANY' },
+  { href: '/careers', label: '採用情報', en: 'RECRUIT' },
 ] as const;
+export const CONTACT = { href: '/contact', label: 'お問い合わせ', en: 'CONTACT' } as const;
+
+/** 最初の画面の見出しに渡す名前 */
+export const pageName = (href: string) => {
+  const page = [...NAV, CONTACT].find((n) => n.href === href)!;
+  return { title: page.en, jp: page.label };
+};

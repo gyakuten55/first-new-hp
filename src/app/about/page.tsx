@@ -3,7 +3,7 @@ import { Hero } from '@/components/Hero';
 import { Img } from '@/components/Img';
 import { Workshop } from '@/components/Workshop';
 import { heroFrom } from '@/lib/hero';
-import { SHOP, TEL_HREF } from '@/lib/shop';
+import { pageName, SHOP, TEL_HREF } from '@/lib/shop';
 
 export const metadata: Metadata = {
   title: '会社案内・アクセス',
@@ -25,7 +25,7 @@ const ROWS: [string, React.ReactNode][] = [
 export default function AboutPage() {
   return (
     <>
-      <Hero cars={heroFrom('KGC10')} title="COMPANY" jp="会社案内" />
+      <Hero cars={heroFrom('KGC10')} {...pageName('/about')} />
       <section className="wrap sec cols first" id="company">
         <div className="stay">
           <h2>会社概要</h2>

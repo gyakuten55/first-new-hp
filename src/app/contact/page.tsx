@@ -5,7 +5,7 @@ import { Hero } from '@/components/Hero';
 import { Reach } from '@/components/Reach';
 import { heroFrom } from '@/lib/hero';
 import { LITE } from '@/lib/lite';
-import { SHOP } from '@/lib/shop';
+import { pageName, SHOP } from '@/lib/shop';
 
 export const metadata: Metadata = {
   title: 'お問い合わせ',
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <Hero cars={heroFrom('NA6CE')} title="CONTACT" jp="お問い合わせ" />
+      <Hero cars={heroFrom('NA6CE')} {...pageName('/contact')} />
       <section className="split" id="form">
         <div className="split-info">
           <div>
