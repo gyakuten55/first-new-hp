@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { Hero } from '@/components/Hero';
 import { CarItem } from '@/components/CarItem';
+import { Handover } from '@/components/Handover';
 import { Img } from '@/components/Img';
+import { InstagramFeed } from '@/components/InstagramFeed';
+import { Workshop } from '@/components/Workshop';
 import { REVIEWS } from '@/lib/cars';
 import { HERO } from '@/lib/hero';
 import { LITE } from '@/lib/lite';
 import { SHOP, TEL_HREF } from '@/lib/shop';
-import { handover } from '@/lib/store';
 
 export default function Home() {
   return (
@@ -37,23 +39,32 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap sec">
-        <div className="top">
+      <section className="handed">
+        <div className="wrap top">
           <h2>納車写真</h2>
+          <p>カーセンサーのクチコミ評価 <b className="score">{REVIEWS.rating}</b>（{REVIEWS.reviews}件）</p>
           <Link href="/testimonials">すべて見る</Link>
         </div>
-        <div className="photos">
-          {[142, 126, 66, 134].map((n) => <img key={n} src={handover(n, false)} alt="納車したお客様と車" width={1200} height={900} loading="lazy" decoding="async" />)}
+        <div className="mosaic">
+          {[142, 126, 66, 134, 106].map((n, i) => <div key={n} data-big={i === 0}><Handover n={n} big={i === 0} alt="納車したお客様と車" /></div>)}
         </div>
-        <p className="note" style={{ marginTop: 18 }}>カーセンサーのクチコミ評価 {REVIEWS.rating}（{REVIEWS.reviews}件）</p>
       </section>
 
-      <section className="wrap sec" id="access">
-        <Img className="photo wide" name="yard" widths={[900, 1700]} ratio={1700 / 1080} alt="店の外観" sizes="90vw" />
-        <div className="cols" style={{ marginTop: 'clamp(32px, 4vw, 64px)' }}>
+      <Workshop><div className="btns"><Link href="/about">会社案内</Link></div></Workshop>
+
+      <section className="wrap sec">
+        <div className="top"><h2>Instagram</h2></div>
+        <InstagramFeed />
+      </section>
+
+      <section id="access">
+        <div className="scene">
+          <Img name="yard" widths={[900, 1700]} ratio={1700 / 1080} alt="店の外観" sizes="100vw" />
+          <div className="dock"><div className="dock-title"><h2>店舗案内</h2></div></div>
+        </div>
+        <div className="wrap sec cols" style={{ paddingTop: 'clamp(24px, 2.4vw, 40px)' }}>
           <div>
-            <h2>店舗案内</h2>
-            <p style={{ margin: '18px 0 32px' }}>国道16号沿い、展示場に150台以上あります。認証工場を併設し、整備とカスタムも店内で行っています。</p>
+            <p className="lead" style={{ margin: '0 0 32px' }}>国道16号沿い、展示場に150台以上あります。認証工場を併設し、整備とカスタムも店内で行っています。</p>
             <div className="btns">
               <Link className="btn" href="/contact">お問い合わせ</Link>
               <a href={SHOP.map} target="_blank" rel="noopener noreferrer">地図を開く</a>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Img } from '@/components/Img';
+import { Cover } from '@/components/Cover';
 import { SHOP, TEL_HREF } from '@/lib/shop';
 
 export const metadata: Metadata = {
@@ -23,15 +23,12 @@ const ROWS: [string, string][] = [
 export default function CareersPage() {
   return (
     <>
-      <div className="page-head wrap">
-        <h1>採用情報</h1>
-        <p>買取、カーアドバイザー、整備の正社員を募集しています。</p>
-      </div>
-      <div className="wrap sec"><Img className="photo" name="staff" widths={[800, 1400]} ratio={1477 / 1108} alt="ファーストのスタッフ" sizes="90vw" eager style={{ aspectRatio: '2 / 1' }} /></div>
-      <section className="wrap sec cols">
-        <div>
+      <Cover title="採用情報" photo={{ name: 'staff', widths: [800, 1400], ratio: 1477 / 1108, alt: 'ファーストのスタッフ' }} focus="50% 42%" />
+      <section className="wrap sec cols first">
+        <div className="stay">
           <h2>募集要項</h2>
-          <p style={{ margin: '18px 0 32px' }}>ご応募、ご質問はフォームまたはお電話で受け付けています。</p>
+          <p className="lead">買取、カーアドバイザー、整備の正社員を募集しています。</p>
+          <p style={{ margin: '12px 0 32px' }}>ご応募、ご質問はフォームまたはお電話で受け付けています。</p>
           <div className="btns">
             <Link className="btn" href="/contact">応募フォーム</Link>
             <a href={TEL_HREF}>{SHOP.tel}</a>

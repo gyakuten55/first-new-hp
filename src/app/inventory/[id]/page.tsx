@@ -48,14 +48,17 @@ export default async function CarPage({ params }: Props) {
   const near = LITE.filter((c) => c.id !== car.id && (c.model === car.model || c.maker === car.maker))
     .sort((a, b) => Number(b.model === car.model) - Number(a.model === car.model))
     .slice(0, 3);
-  const spec: [string, React.ReactNode][] = [
-    ['年式', `${car.year}年${car.era && `（${car.era}）`}`],
+  const keys: [string, string][] = [
+    ['年式', `${car.year}年`],
     ['走行距離', kmText(car)],
     ['ミッション', car.mission],
+    ['修復歴', car.repaired],
+  ];
+  const spec: [string, React.ReactNode][] = [
+    ['初度登録', car.era ? `${car.year}年（${car.era}）` : ''],
     ['駆動', car.drive],
     ['排気量', car.cc && `${Number(car.cc).toLocaleString()}cc`],
     ['色', car.color],
-    ['修復歴', car.repaired],
     ['車検', car.inspection],
     ['整備記録簿', car.records ? 'あり' : ''],
     ['車両重量', car.weight && `${Number(car.weight).toLocaleString()}kg`],
@@ -95,7 +98,7 @@ export default async function CarPage({ params }: Props) {
 
   return (
     <>
-      <article className="wrap detail">
+      <article className="detail">
         <Gallery name={car.model} photos={photos} />
         <div className="panel">
           <p className="crumb"><Link href="/inventory">在庫車</Link>　/　<Link href={`/inventory?maker=${encodeURIComponent(car.maker)}`}>{car.maker}</Link></p>
@@ -103,8 +106,8 @@ export default async function CarPage({ params }: Props) {
           <p className="grade">{car.grade}</p>
           <Price value={car.price.total} />
           {isPriced(car) && <p className="note">車両本体 {car.price.base}万円　{car.inspectionNote}</p>}
-          <dl className="spec">
-            {spec.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+          <dl className="keys">
+            {keys.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
           <div className="btns">
             <Link className="btn" href={`/contact?car=${car.id}`}>この車について問い合わせる</Link>
@@ -123,6 +126,12 @@ export default async function CarPage({ params }: Props) {
           <ul className="says" style={{ marginTop: 22 }}>{says(car).map((s) => <li key={s}>{s}</li>)}</ul>
         </section>
         <div className="stack">
+          <section>
+            <h2>仕様</h2>
+            <dl className="spec">
+              {spec.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+          </section>
           {car.equipment.length > 0 && <section><h2>装備</h2><p>{car.equipment.map(equip).join('、')}</p></section>}
           {car.warranty && <section><h2>保証</h2><p>{warranty(car.warranty)}</p></section>}
         </div>

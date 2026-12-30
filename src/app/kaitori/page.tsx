@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { AssessmentForm } from '@/components/AssessmentForm';
+import { Cover } from '@/components/Cover';
 import { Img } from '@/components/Img';
 import { Ledger } from '@/components/Ledger';
+import { Reach } from '@/components/Reach';
 import { FAQ, STEPS } from '@/lib/buying';
-import { SHOP, TEL_HREF } from '@/lib/shop';
 import { BUYING } from '@/lib/store';
 
 export const metadata: Metadata = {
@@ -21,48 +22,31 @@ const ld = {
 export default function KaitoriPage() {
   return (
     <>
-      <div className="page-head wrap">
-        <h1>買取</h1>
-        <p>スポーツカーの買取を行っています。出張査定は全国無料です。</p>
-      </div>
-      <div className="wrap sec"><Img className="photo" name="carrier" widths={[900, 1478]} ratio={1478 / 1108} alt="積載車に載せたAE86トレノ" sizes="90vw" eager style={{ aspectRatio: '2 / 1' }} /></div>
+      <Cover title="買取" photo={{ name: 'carrier', widths: [900, 1478], ratio: 1478 / 1108, alt: '積載車に載せたAE86トレノ' }} focus="50% 58%" cta>
+        <a className="dock-cta" href="#form">無料買取査定</a>
+      </Cover>
 
-      <div className="wrap sec cols">
-        <section>
-          <h2 style={{ marginBottom: 28 }}>買取について</h2>
+      <section className="duo first">
+        <Img name="truck" widths={[800, 1400]} ratio={4 / 3} alt="引き取ったRX-7を載せた、自社の積載車" sizes="(max-width: 860px) 100vw, 50vw" />
+        <div>
+          <h2>買取について</h2>
           <dl className="terms">
             {BUYING.map((b) => <div key={b.title}><dt>{b.title}</dt><dd>{b.text}</dd></div>)}
           </dl>
-        </section>
-        <section id="results">
-          <h2 style={{ marginBottom: 28 }}>買取実績</h2>
-          <Ledger />
-        </section>
-      </div>
-
-      <div className="wrap sec cols main" id="form">
-        <section>
-          <h2 style={{ marginBottom: 36 }}>無料買取査定</h2>
-          <AssessmentForm />
-        </section>
-        <div className="aside">
-          <section>
-            <h3>電話</h3>
-            <p><a className="tel" href={TEL_HREF}>{SHOP.tel}</a></p>
-            <p className="sub">{SHOP.hours}（{SHOP.closed}定休）</p>
-          </section>
-          <section>
-            <h3>LINE</h3>
-            <p className="sub" style={{ marginBottom: 16 }}>車の写真を送って相談できます。</p>
-            <a className="btn soft" href={SHOP.line} target="_blank" rel="noopener noreferrer">LINEを開く</a>
-          </section>
         </div>
-      </div>
+      </section>
 
-      <section className="wrap sec cols" id="flow">
+      <section className="tone" id="results">
+        <div className="wrap">
+          <h2>買取実績</h2>
+          <Ledger />
+        </div>
+      </section>
+
+      <section className="wrap sec" id="flow">
         <h2>買取の流れ</h2>
         <ol className="steps">
-          {STEPS.map((s) => <li key={s.title}><h3>{s.title}<small>{s.when}</small></h3><p>{s.text}</p></li>)}
+          {STEPS.map((s) => <li key={s.title}><h3>{s.title}</h3><small>{s.when}</small><p>{s.text}</p></li>)}
         </ol>
       </section>
       <section className="wrap sec cols" id="faq">
@@ -70,6 +54,17 @@ export default function KaitoriPage() {
         <div className="faq">
           {FAQ.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
         </div>
+      </section>
+
+      <section className="split" id="form">
+        <div className="split-info on-dark">
+          <div>
+            <h2>無料買取査定</h2>
+            <p>お電話とLINEでも受け付けています。</p>
+            <Reach line="車の写真を送って相談できます。" />
+          </div>
+        </div>
+        <div className="split-form"><AssessmentForm /></div>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </>

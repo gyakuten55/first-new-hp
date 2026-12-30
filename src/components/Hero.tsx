@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import type { HeroCar } from '@/lib/hero';
+import { usePassed } from './usePassed';
 
 const STAY = 6500;
 const src = (id: string, w: number) => `/img/hero/${id}-${w}.webp`;
@@ -10,9 +11,10 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
   const [now, setNow] = useState(0);
   const [ready, setReady] = useState(1);
   const [run, setRun] = useState(false);
-  const [passed, setPassed] = useState(false);
   const letters = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
+  const foot = useRef<HTMLDivElement>(null);
+  const passed = usePassed(section, foot);
 
   // 1 枚目を出し終えてから残りを読み込み、そのあとで動かし始める
   useEffect(() => {
@@ -31,13 +33,6 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
     }, STAY);
     return () => clearTimeout(t);
   }, [run, now, cars.length]);
-
-  // 2つの入口が上のヘッダーに届く前に、ヘッダーを白へ替え、スマホ下の連絡バーを出す（globals.css の .head と .quick）
-  useEffect(() => {
-    const seen = new IntersectionObserver(([e]) => setPassed(!e.isIntersecting), { rootMargin: '-212px 0px 0px 0px' });
-    if (section.current) seen.observe(section.current);
-    return () => seen.disconnect();
-  }, []);
 
   // 壁の文字と車の距離を、ポインターの動きでわずかに見せる
   useEffect(() => {
@@ -65,7 +60,7 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
   };
 
   return (
-    <section className="hero on-dark" data-run={run} data-passed={passed} ref={section}>
+    <section className="hero on-dark" data-cover="cta" data-run={run} data-passed={passed} ref={section}>
       <div className="hero-stage" ref={letters}>
         {cars.slice(0, ready).map((c, i) => (
           <div key={c.id} className="hero-slide" data-on={i === now} aria-hidden={i !== now}>
@@ -94,7 +89,7 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
         ))}
       </div>
 
-      <div className="hero-foot">
+      <div className="hero-foot" ref={foot}>
         <nav className="hero-nav" aria-label="在庫車と買取">{children}</nav>
         <div className="hero-tabs">
           {cars.map((c, i) => (

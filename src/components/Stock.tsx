@@ -40,8 +40,14 @@ export function Stock({ cars, tones }: { cars: CarLite[]; tones: Tone[] }) {
   return (
     <div className="wrap sec">
       <UrlQuery onChange={read} />
+      <div className="makers" role="group" aria-label="メーカー">
+        {[{ key: '', label: 'すべて' }, ...makers].map((m) => (
+          <button key={m.key} type="button" aria-pressed={query.maker === m.key} onClick={() => set({ maker: m.key })}>
+            {m.label}<small>{cars.filter((c) => match(c, { ...query, maker: m.key })).length}</small>
+          </button>
+        ))}
+      </div>
       <div className="filters" role="search" aria-label="在庫車の絞り込み">
-        {pick('maker', 'メーカー', makers)}
         {pick('mission', 'ミッション', MISSIONS)}
         {pick('price', '支払総額', PRICES)}
         {pick('tone', '色', tones)}

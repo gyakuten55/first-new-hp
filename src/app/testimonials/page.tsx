@@ -14,12 +14,12 @@ export const metadata: Metadata = {
 export default function TestimonialsPage() {
   return (
     <>
-      <div className="page-head wrap">
+      <div className="page-head wrap wide">
         <h1>納車写真</h1>
-        <p>カーセンサーのクチコミ評価 {REVIEWS.rating}（{REVIEWS.reviews}件、{jpDate(REVIEWS.checked)}現在）　<a href={SHOP.carsensor} target="_blank" rel="noopener noreferrer">クチコミを読む</a></p>
+        <p>カーセンサーのクチコミ評価 <b className="score">{REVIEWS.rating}</b>（{REVIEWS.reviews}件、{jpDate(REVIEWS.checked)}現在）<br /><a href={SHOP.carsensorReviews} target="_blank" rel="noopener noreferrer">クチコミを読む</a></p>
       </div>
-      <div className="wrap sec"><HandoverPhotos /></div>
-      <section className="wrap sec cols" style={{ gridTemplateColumns: 'minmax(0, 1fr)' }}>
+      <HandoverPhotos />
+      <section className="wrap sec first">
         <h2>お客様の声</h2>
         <div className="voices">
           {VOICES.map((v) => (

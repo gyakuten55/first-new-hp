@@ -14,9 +14,9 @@ export default function InventoryPage() {
   const tones = TONES.filter((t) => LITE.some((c) => c.tone === t.key));
   return (
     <>
-      <div className="page-head wrap">
+      <div className="page-head wrap wide">
         <h1>在庫車</h1>
-        <p>{jpDate(UPDATED)}更新。未掲載の車もあります。お探しの車は<a href={TEL_HREF}>{SHOP.tel}</a>までお問い合わせください。</p>
+        <p>{jpDate(UPDATED)}更新。未掲載の車もあります。<br />お探しの車は<a href={TEL_HREF}>{SHOP.tel}</a>までお問い合わせください。</p>
       </div>
       <Stock cars={LITE} tones={tones} />
     </>

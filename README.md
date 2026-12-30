@@ -40,12 +40,16 @@ npm run dev        # http://localhost:3000
 | 買取実績の表 | `src/lib/results.ts` |
 | 買取の流れ・よくある質問 | `src/lib/buying.ts` |
 | お客様の声 | `src/lib/voices.ts` |
-| 納車写真 | `public/img/customers/` に連番で足し、`src/lib/store.ts` の枚数を直す |
+| 納車写真 | `public/img/customers/` に連番（1280×960 の webp）で足し、`node scripts/customers.mjs` で縮小版を作って、`src/lib/store.ts` の枚数を直す。大きく見せる写真は `src/components/HandoverPhotos.tsx` の `BIG` |
 | トップの最初に出る車 | `src/lib/hero.ts` と `scripts/make-hero.py` |
 
 ## トップの最初に出る車
 
 在庫写真の壁と床だけを暗くした画像です（車の色や形は描き変えていません）。在庫とは連動しないので、車が売れても直す必要はありません。入れ替えるときは `scripts/make-hero.py` の先頭にある手順で画像を作り、`src/lib/hero.ts` に足してください。
+
+## Instagram
+
+トップの Instagram は、Instagram 公式の埋め込み（`https://www.instagram.com/<アカウント>/embed/`）です。ページを開くたびに Instagram から最新 6 件を読み込むので、更新作業もキーの設定も要りません。アカウントは `src/lib/shop.ts` で変えられます。見た目を自由に作る場合は、Instagram API でのアカウント連携が必要です。
 
 ## フォント
 

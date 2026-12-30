@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Img } from '@/components/Img';
+import { Cover } from '@/components/Cover';
+import { Workshop } from '@/components/Workshop';
 import { SHOP, TEL_HREF } from '@/lib/shop';
 
 export const metadata: Metadata = {
@@ -22,34 +23,30 @@ const ROWS: [string, React.ReactNode][] = [
 export default function AboutPage() {
   return (
     <>
-      <div className="page-head wrap"><h1>会社案内</h1></div>
-      <div className="wrap sec"><Img className="photo wide" name="yard" widths={[900, 1700]} ratio={1700 / 1080} alt="店の外観" sizes="90vw" eager /></div>
-      <section className="wrap sec cols" id="company">
-        <div>
+      <Cover title="会社案内" photo={{ name: 'yard', widths: [900, 1700], ratio: 1700 / 1080, alt: '店の外観' }} focus="50% 78%" />
+      <section className="wrap sec cols first" id="company">
+        <div className="stay">
           <h2>会社概要</h2>
-          <p style={{ marginTop: 18 }}>スポーツカー専門店として15年。年間およそ300台を買い取り、展示場には150台以上を展示しています。</p>
+          <p className="lead">スポーツカー専門店として15年。年間およそ300台を買い取り、展示場には150台以上を展示しています。</p>
         </div>
         <table className="table">
           <tbody>{ROWS.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
         </table>
       </section>
-      <section className="wrap sec cols" id="factory">
-        <div>
-          <h2>整備工場</h2>
-          <p style={{ marginTop: 18 }}>認証工場で、国家二級整備士が作業します。車検、板金塗装、車高調や足まわりの取り付けも承ります。</p>
-        </div>
-        <Img className="photo" name="workshop" widths={[800]} ratio={4 / 3} alt="整備工場で作業中のRX-7" sizes="(max-width: 860px) 90vw, 55vw" />
-      </section>
-      <section className="wrap sec" id="access">
-        <div className="top"><h2>アクセス</h2><a href={SHOP.map} target="_blank" rel="noopener noreferrer">Googleマップで開く</a></div>
+      <Workshop id="factory" />
+      <section className="duo flip" id="access">
         <iframe
-          className="map"
           title="ファーストの地図"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           src={`https://maps.google.com/maps?q=${encodeURIComponent(SHOP.address)}&z=14&hl=ja&output=embed`}
         />
-        <p style={{ marginTop: 24 }}>国道16号沿い。北総線 白井駅から車で約7分。ご覧になりたい車がお決まりの場合は、事前にお電話ください。</p>
+        <div>
+          <h2>アクセス</h2>
+          <p className="lead">〒{SHOP.zip}<br />{SHOP.address}</p>
+          <p>国道16号沿い。北総線 白井駅から車で約7分です。</p>
+          <div className="btns"><a className="btn" href={SHOP.map} target="_blank" rel="noopener noreferrer">地図を開く</a></div>
+        </div>
       </section>
     </>
   );
