@@ -24,7 +24,7 @@ export default function AboutPage() {
     <>
       <div className="page-head wrap"><h1>会社案内</h1></div>
       <div className="wrap sec"><Img className="photo wide" name="yard" widths={[900, 1700]} ratio={1700 / 1080} alt="店の外観" sizes="90vw" eager /></div>
-      <section className="wrap sec cols">
+      <section className="wrap sec cols" id="company">
         <div>
           <h2>会社概要</h2>
           <p style={{ marginTop: 18 }}>スポーツカー専門店として15年。年間およそ300台を買い取り、展示場には150台以上を展示しています。</p>
@@ -33,7 +33,7 @@ export default function AboutPage() {
           <tbody>{ROWS.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
         </table>
       </section>
-      <section className="wrap sec cols">
+      <section className="wrap sec cols" id="factory">
         <div>
           <h2>整備工場</h2>
           <p style={{ marginTop: 18 }}>認証工場で、国家二級整備士が作業します。車検、板金塗装、車高調や足まわりの取り付けも承ります。</p>

@@ -34,7 +34,7 @@ export default function KaitoriPage() {
             {BUYING.map((b) => <div key={b.title}><dt>{b.title}</dt><dd>{b.text}</dd></div>)}
           </dl>
         </section>
-        <section>
+        <section id="results">
           <h2 style={{ marginBottom: 28 }}>買取実績</h2>
           <Ledger />
         </section>
@@ -59,13 +59,13 @@ export default function KaitoriPage() {
         </div>
       </div>
 
-      <section className="wrap sec cols">
+      <section className="wrap sec cols" id="flow">
         <h2>買取の流れ</h2>
         <ol className="steps">
           {STEPS.map((s) => <li key={s.title}><h3>{s.title}<small>{s.when}</small></h3><p>{s.text}</p></li>)}
         </ol>
       </section>
-      <section className="wrap sec cols">
+      <section className="wrap sec cols" id="faq">
         <h2>よくある質問</h2>
         <div className="faq">
           {FAQ.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}

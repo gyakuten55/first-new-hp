@@ -4,6 +4,7 @@ import localFont from 'next/font/local';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { QuickBar } from '@/components/QuickBar';
+import { STOCK_NAV } from '@/lib/nav';
 import { SHOP } from '@/lib/shop';
 import './globals.css';
 
@@ -52,7 +53,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="ja" className={`${en.variable} ${code.variable} ${jp.variable}`}>
       <body>
         <a className="skip" href="#main">本文へ</a>
-        <Header />
+        <Header stock={STOCK_NAV} />
         <main id="main">{children}</main>
         <Footer />
         <QuickBar />

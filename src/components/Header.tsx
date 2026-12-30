@@ -2,52 +2,109 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
+import type { StockNav } from '@/lib/nav';
 import { NAV, SHOP, TEL_HREF } from '@/lib/shop';
 import { Logo } from './Logo';
+import { Menu } from './Menu';
+import { Sheet, type Pane } from './Sheet';
 
-export function Header() {
+const PANES: Record<string, Pane> = { '/inventory': 'stock', '/kaitori': 'kaitori', '/about': 'about' };
+
+export function Header({ stock }: { stock: StockNav }) {
   const path = usePathname();
-  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false); // スマホの全画面メニュー
+  const [pane, setPane] = useState<Pane | null>(null); // パソコンで項目の下に開くパネル
+  const timer = useRef(0);
+  const head = useRef<HTMLElement>(null);
+
+  const go = (next: Pane | null, wait = 0) => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setPane(next), wait);
+  };
+  /** 通り過ぎただけでは開かず、パネルへ斜めに動かしても切り替わらないよう、少し待つ */
+  const hover = (e: PointerEvent, next: Pane | null, wait: number) => {
+    if (e.pointerType === 'mouse') go(next, wait);
+  };
+  const closeOnLink = (e: MouseEvent) => {
+    if (!(e.target as Element).closest('a')) return;
+    go(null);
+    setMenu(false);
+  };
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    document.documentElement.classList.add('locked');
+    if (!menu && !pane) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      const inside = head.current?.querySelector('.sheet')?.contains(document.activeElement);
+      if (inside) head.current?.querySelector<HTMLElement>('.head-more[aria-expanded="true"]')?.focus();
+      setPane(null);
+      setMenu(false);
+    };
     window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menu, pane]);
+
+  useEffect(() => {
+    if (!menu) return;
+    const behind = document.querySelectorAll<HTMLElement>('main, .foot, .quick');
+    const wide = window.matchMedia('(min-width: 1101px)');
+    const close = () => setMenu(false);
+    document.documentElement.classList.add('locked');
+    behind.forEach((el) => { el.inert = true; });
+    wide.addEventListener('change', close);
     return () => {
       document.documentElement.classList.remove('locked');
-      window.removeEventListener('keydown', onKey);
+      behind.forEach((el) => { el.inert = false; });
+      wide.removeEventListener('change', close);
     };
-  }, [open]);
+  }, [menu]);
 
   const on = (href: string) => (path === href || path.startsWith(`${href}/`) ? 'page' : undefined);
 
   return (
-    <header className="head">
-      <Link href="/" className="head-logo" aria-label="ファースト トップページ" onClick={() => setOpen(false)}>
-        <Logo />
-      </Link>
-      <nav className="head-nav" aria-label="メインメニュー">
-        {NAV.map((n) => (
-          <Link key={n.href} href={n.href} aria-current={on(n.href)}>{n.label}</Link>
-        ))}
-      </nav>
-      <a className="head-tel" href={TEL_HREF}>
-        {SHOP.tel}
-      </a>
-      <button type="button" className="head-btn" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
-        {open ? '閉じる' : 'メニュー'}
-      </button>
-      <div id="menu" className="menu" hidden={!open}>
-        {[...NAV, { href: '/contact', label: 'お問い合わせ' }].map((n) => (
-          <Link key={n.href} href={n.href} aria-current={on(n.href)} onClick={() => setOpen(false)}>{n.label}</Link>
-        ))}
-        <p>
-          <a href={TEL_HREF}>{SHOP.tel}</a>
-          <br />{SHOP.hours}（{SHOP.closed}定休）
-        </p>
-      </div>
-    </header>
+    <>
+      <div className="shade" data-on={pane !== null} onClick={() => go(null)} />
+      <header
+        ref={head}
+        className="head"
+        onClick={closeOnLink}
+        onPointerLeave={(e) => hover(e, null, 220)}
+        onBlur={(e) => { if (pane && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) go(null); }}
+      >
+        <Link href="/" className="head-logo" aria-label="ファースト トップページ">
+          <Logo />
+        </Link>
+        <nav className="head-nav" aria-label="メインメニュー">
+          {NAV.map((n) => {
+            const p = PANES[n.href] ?? null;
+            return (
+              <div key={n.href} className="head-item" data-on={p !== null && p === pane} onPointerEnter={(e) => hover(e, p, 110)}>
+                <Link href={n.href} aria-current={on(n.href)}>{n.label}</Link>
+                {p && (
+                  <button type="button" className="head-more" aria-expanded={p === pane} aria-controls="sheet" onClick={() => go(p === pane ? null : p)}>
+                    <span className="vh">{n.label}のメニュー</span>
+                    <svg viewBox="0 0 10 6" aria-hidden="true"><path d="m1 1 4 4 4-4" /></svg>
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </nav>
+        <a className="head-tel" href={TEL_HREF}>
+          <b>{SHOP.tel}</b>
+          <small>{SHOP.hours}　{SHOP.closed}定休</small>
+        </a>
+        <Link className="head-cta" href="/kaitori#form"><span>無料買取査定</span></Link>
+        <button type="button" className="head-btn" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>
+          <span className="vh">{menu ? 'メニューを閉じる' : 'メニューを開く'}</span>
+          <i /><i />
+        </button>
+        <Sheet pane={pane} stock={stock} />
+        <Menu open={menu} stock={stock} current={on} />
+      </header>
+    </>
   );
 }

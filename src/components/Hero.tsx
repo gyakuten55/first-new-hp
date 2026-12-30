@@ -34,7 +34,7 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
 
   // 2つの入口が上のヘッダーに届く前に、ヘッダーを白へ替え、スマホ下の連絡バーを出す（globals.css の .head と .quick）
   useEffect(() => {
-    const seen = new IntersectionObserver(([e]) => setPassed(!e.isIntersecting), { rootMargin: '-200px 0px 0px 0px' });
+    const seen = new IntersectionObserver(([e]) => setPassed(!e.isIntersecting), { rootMargin: '-212px 0px 0px 0px' });
     if (section.current) seen.observe(section.current);
     return () => seen.disconnect();
   }, []);
