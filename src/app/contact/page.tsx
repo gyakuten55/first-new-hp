@@ -26,7 +26,7 @@ export default function ContactPage() {
           </section>
           <section>
             <h2>LINE</h2>
-            <p style={{ marginTop: 12 }}><a className="btn" href={SHOP.line} target="_blank" rel="noopener noreferrer">LINEを開く</a></p>
+            <p style={{ marginTop: 12 }}><a className="btn soft" href={SHOP.line} target="_blank" rel="noopener noreferrer">LINEを開く</a></p>
           </section>
           <section>
             <h2>店舗</h2>

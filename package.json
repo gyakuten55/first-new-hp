@@ -2,9 +2,13 @@
   "name": "first-new-hp",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
+    "predev": "node scripts/fonts.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/fonts.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -20,6 +24,7 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@expo-google-fonts/zen-kaku-gothic-new": "^0.4.2",
     "@types/node": "^22",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
@@ -28,6 +33,7 @@
     "eslint": "^9",
     "eslint-config-next": "^16.3.7",
     "sharp": "^0.34.0",
+    "subset-font": "^2.10.0",
     "typescript": "^5"
   }
 }

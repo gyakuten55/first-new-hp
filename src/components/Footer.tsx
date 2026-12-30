@@ -4,7 +4,7 @@ import { Logo } from './Logo';
 
 export function Footer() {
   return (
-    <footer className="foot">
+    <footer className="foot on-dark">
       <div className="wrap foot-cols">
         <div className="foot-main">
           <Logo className="foot-logo" />

@@ -34,7 +34,7 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
 
   // スマホ下の連絡バーは、最初の画面を過ぎてから出す（globals.css の .quick）
   useEffect(() => {
-    const seen = new IntersectionObserver(([e]) => setPassed(!e.isIntersecting), { rootMargin: '0px 0px -60% 0px' });
+    const seen = new IntersectionObserver(([e]) => setPassed(!e.isIntersecting), { rootMargin: '-76px 0px 0px 0px' });
     if (section.current) seen.observe(section.current);
     return () => seen.disconnect();
   }, []);
@@ -65,7 +65,7 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
   };
 
   return (
-    <section className="hero" data-run={run} data-passed={passed} ref={section}>
+    <section className="hero on-dark" data-run={run} data-passed={passed} ref={section}>
       <div className="hero-stage" ref={letters}>
         {cars.slice(0, ready).map((c, i) => (
           <div key={c.id} className="hero-slide" data-on={i === now} aria-hidden={i !== now}>
@@ -95,7 +95,8 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
       </div>
 
       <div className="hero-foot">
-        <div className="wrap hero-tabs">
+        <nav className="hero-nav" aria-label="在庫車と買取">{children}</nav>
+        <div className="hero-tabs">
           {cars.map((c, i) => (
             <button
               key={c.id}
@@ -110,7 +111,6 @@ export function Hero({ cars, children }: { cars: HeroCar[]; children: React.Reac
             <svg viewBox="0 0 10 12" aria-hidden="true"><path d={run ? 'M0 0h3v12H0zM7 0h3v12H7z' : 'M0 0l10 6-10 6z'} /></svg>
           </button>
         </div>
-        <nav className="hero-nav" aria-label="在庫車と買取">{children}</nav>
       </div>
     </section>
   );

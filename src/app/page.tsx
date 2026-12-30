@@ -13,8 +13,8 @@ export default function Home() {
     <>
       <h1 className="vh">スポーツカー専門店ファースト</h1>
       <Hero cars={HERO}>
-        <Link className="go" href="/inventory">在庫車一覧</Link>
-        <Link className="go" href="/kaitori#form">無料買取査定</Link>
+        <Link href="/inventory">在庫車一覧</Link>
+        <Link href="/kaitori#form">無料買取査定</Link>
       </Hero>
 
       <section className="wrap sec" style={{ paddingTop: 'clamp(72px, 9vw, 144px)' }}>
@@ -25,16 +25,16 @@ export default function Home() {
         <div className="cars short">{LITE.slice(0, 9).map((c) => <CarItem key={c.id} car={c} />)}</div>
       </section>
 
-      <section className="wrap sec cols" style={{ alignItems: 'center' }}>
-        <div>
+      <section className="band on-dark">
+        <Img name="carrier" widths={[900, 1478]} ratio={1478 / 1108} alt="積載車に載せたAE86トレノ" sizes="(max-width: 860px) 100vw, 62vw" />
+        <div className="wrap">
           <h2>買取</h2>
-          <p style={{ margin: '18px 0 32px' }}>出張査定は全国無料です。車検切れの車も、ローンが残っている車も買い取ります。社外パーツや整備記録も査定に含めます。</p>
+          <p style={{ margin: '20px 0 36px' }}>出張査定は全国無料です。車検切れの車も、ローンが残っている車も買い取ります。社外パーツや整備記録も査定に含めます。</p>
           <div className="btns">
-            <Link className="btn" href="/kaitori#form">無料買取査定</Link>
-            <Link className="btn" href="/kaitori">買取について</Link>
+            <Link className="btn red" href="/kaitori#form">無料買取査定</Link>
+            <Link href="/kaitori">買取について</Link>
           </div>
         </div>
-        <Img className="photo" name="carrier" widths={[900, 1478]} ratio={1478 / 1108} alt="積載車に載せたAE86トレノ" sizes="(max-width: 860px) 90vw, 55vw" />
       </section>
 
       <section className="wrap sec">
@@ -55,8 +55,8 @@ export default function Home() {
             <h2>店舗案内</h2>
             <p style={{ margin: '18px 0 32px' }}>国道16号沿い、展示場に150台以上あります。認証工場を併設し、整備とカスタムも店内で行っています。</p>
             <div className="btns">
-              <a className="btn" href={SHOP.map} target="_blank" rel="noopener noreferrer">地図を開く</a>
               <Link className="btn" href="/contact">お問い合わせ</Link>
+              <a href={SHOP.map} target="_blank" rel="noopener noreferrer">地図を開く</a>
             </div>
           </div>
           <dl className="spec" style={{ margin: 0 }}>

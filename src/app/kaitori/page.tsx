@@ -42,7 +42,7 @@ export default function KaitoriPage() {
 
       <div className="wrap sec cols main" id="form">
         <section>
-          <h2 style={{ marginBottom: 36 }}>無料査定</h2>
+          <h2 style={{ marginBottom: 36 }}>無料買取査定</h2>
           <AssessmentForm />
         </section>
         <div className="aside">
@@ -54,7 +54,7 @@ export default function KaitoriPage() {
           <section>
             <h3>LINE</h3>
             <p className="sub" style={{ marginBottom: 16 }}>車の写真を送って相談できます。</p>
-            <a className="btn" href={SHOP.line} target="_blank" rel="noopener noreferrer">LINEを開く</a>
+            <a className="btn soft" href={SHOP.line} target="_blank" rel="noopener noreferrer">LINEを開く</a>
           </section>
         </div>
       </div>

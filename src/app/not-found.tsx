@@ -7,7 +7,7 @@ export default function NotFound() {
       <p>移動または削除された可能性があります。</p>
       <div className="btns" style={{ marginTop: 32 }}>
         <Link className="btn" href="/inventory">在庫車を見る</Link>
-        <Link className="btn" href="/">トップページ</Link>
+        <Link href="/">トップページ</Link>
       </div>
     </div>
   );

@@ -12,3 +12,5 @@ npm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
 __pycache__/
+# ビルドの直前に scripts/fonts.mjs が作る
+/src/fonts/

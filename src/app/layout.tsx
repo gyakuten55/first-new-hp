@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { Anybody, Archivo, Zen_Kaku_Gothic_New } from 'next/font/google';
+import { Anybody, Archivo } from 'next/font/google';
+import localFont from 'next/font/local';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { QuickBar } from '@/components/QuickBar';
@@ -9,7 +10,12 @@ import './globals.css';
 const en = Archivo({ variable: '--f-en', subsets: ['latin'], axes: ['wdth'], display: 'swap' });
 /* トップの車の後ろに立つ、型式の文字だけに使う */
 const code = Anybody({ variable: '--f-code', subsets: ['latin'], axes: ['wdth'], display: 'swap' });
-const jp = Zen_Kaku_Gothic_New({ variable: '--f-jp', weight: ['400', '500'], preload: false, display: 'swap' });
+/* 使っている文字だけの日本語フォント。ビルドの直前に scripts/fonts.mjs が作る */
+const jp = localFont({
+  variable: '--f-jp',
+  src: [{ path: '../fonts/jp-400.woff2', weight: '400' }, { path: '../fonts/jp-700.woff2', weight: '700' }],
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SHOP.url),
@@ -20,7 +26,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image' },
 };
 
-export const viewport: Viewport = { themeColor: '#0c0d0e' };
+export const viewport: Viewport = { themeColor: '#ffffff' };
 
 const business = {
   '@context': 'https://schema.org',

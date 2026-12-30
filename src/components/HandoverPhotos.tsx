@@ -21,7 +21,7 @@ export function HandoverPhotos() {
         ))}
       </div>
       {shown < NOS.length && (
-        <p className="photos-more"><button type="button" className="btn more" onClick={() => setShown(shown + STEP)}>もっと見る（残り{NOS.length - shown}枚）</button></p>
+        <p className="photos-more"><button type="button" className="btn soft" onClick={() => setShown(shown + STEP)}>もっと見る（残り{NOS.length - shown}枚）</button></p>
       )}
       <Lightbox photos={NOS.map((n) => ({ src: handover(n, false), alt: '納車したお客様と車' }))} at={at} onMove={setAt} onClose={() => setAt(null)} />
     </>
