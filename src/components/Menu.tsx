@@ -5,10 +5,12 @@ import { useState } from 'react';
 import type { StockNav } from '@/lib/nav';
 import { NAV, SHOP, TEL_HREF } from '@/lib/shop';
 import { handover } from '@/lib/store';
+import { AssessLink } from './AssessLink';
 
 const PHOTOS: Record<string, string> = {
   '/kaitori': '/img/shop/carrier-900.webp',
   '/testimonials': handover(2),
+  '/blog': '/img/shop/truck-800.webp',
   '/about': '/img/shop/yard-900.webp',
   '/careers': '/img/shop/staff-800.webp',
 };
@@ -49,7 +51,7 @@ export function Menu({ open, stock, current }: { open: boolean; stock: StockNav;
           </div>
           <div className="menu-foot">
             <a href={TEL_HREF}><b>{SHOP.tel}</b><small>{SHOP.hours}</small></a>
-            <Link href="/kaitori#form">無料買取査定</Link>
+            <AssessLink>無料買取査定</AssessLink>
           </div>
         </>
       )}

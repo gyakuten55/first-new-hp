@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
-import { AssessmentForm } from '@/components/AssessmentForm';
+import { Assess } from '@/components/Assess';
 import { Hero } from '@/components/Hero';
 import { Img } from '@/components/Img';
 import { Ledger } from '@/components/Ledger';
-import { Reach } from '@/components/Reach';
 import { FAQ, STEPS } from '@/lib/buying';
 import { heroFrom } from '@/lib/hero';
 import { pageName } from '@/lib/shop';
@@ -58,16 +57,7 @@ export default function KaitoriPage() {
         </div>
       </section>
 
-      <section className="split" id="form">
-        <div className="split-info on-dark">
-          <div>
-            <h2>無料買取査定</h2>
-            <p>お電話とLINEでも受け付けています。</p>
-            <Reach line="車の写真を送って相談できます。" />
-          </div>
-        </div>
-        <div className="split-form"><AssessmentForm /></div>
-      </section>
+      <Assess />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </>
   );

@@ -52,6 +52,28 @@ npm run dev        # http://localhost:3000
 
 トップの Instagram は、Instagram 公式の埋め込み（`https://www.instagram.com/<アカウント>/embed/`）です。ページを開くたびに Instagram から最新 6 件を読み込むので、更新作業もキーの設定も要りません。アカウントは `src/lib/shop.ts` で変えられます。見た目を自由に作る場合は、Instagram API でのアカウント連携が必要です。
 
+## ブログ
+
+一覧（`/blog`）と記事（`/blog/<コンテンツID>`）のページです。**いまは見本の記事を表示しています**（`src/data/posts.ts`）。見本の間は、検索結果にもサイトマップにも出しません。
+
+microCMS で作る API は 2 つです。
+
+| API | フィールド ID | 種類 | 内容 |
+| --- | --- | --- | --- |
+| categories（リスト形式） | `name` | テキスト | カテゴリ名 |
+| blogs（リスト形式） | `title` | テキスト（必須） | 題名 |
+| | `description` | テキストエリア（必須） | 一覧の先頭と、検索結果に出る説明文 |
+| | `category` | コンテンツ参照（categories） | カテゴリ |
+| | `eyecatch` | 画像 | 横 1200px 以上。16:9 で表示する |
+| | `content` | リッチエディタ（必須） | 本文。見出し 2 から目次を自動で作る |
+
+つなぐときの手順です。
+
+1. `src/lib/blog.ts` の `getPosts` と `getPost` を、microCMS から取り出す処理に差し替える（1 回に取れるのは 100 件まで）
+2. `scripts/fonts.mjs` で、記事の文字もフォントに含める（含めないと、サイトの他の場所で使っていない漢字だけ別の書体になる）
+3. microCMS の Webhook に Vercel の Deploy Hook を登録し、記事を公開するたびにビルドする
+4. `src/data/posts.ts` と `public/img/blog/`、`SAMPLE` を消す
+
 ## フォント
 
 日本語は Zen Kaku Gothic New です。サイトで使っている文字だけを入れたファイルを、ビルドの直前に `scripts/fonts.mjs` が自動で作ります。在庫が入れ替わって新しい漢字が増えても、手作業は要りません。

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react';
 import type { StockNav } from '@/lib/nav';
 import { NAV, SHOP, TEL_HREF } from '@/lib/shop';
+import { AssessLink } from './AssessLink';
 import { Logo } from './Logo';
 import { Menu } from './Menu';
 import { Sheet, type Pane } from './Sheet';
@@ -97,7 +98,7 @@ export function Header({ stock }: { stock: StockNav }) {
           <b>{SHOP.tel}</b>
           <small>{SHOP.hours}　{SHOP.closed}定休</small>
         </a>
-        <Link className="head-cta" href="/kaitori#form"><span>無料買取査定</span></Link>
+        <AssessLink className="head-cta"><span>無料買取査定</span></AssessLink>
         <button type="button" className="head-btn" aria-expanded={menu} aria-controls="menu" onClick={() => setMenu(!menu)}>
           <span className="vh">{menu ? 'メニューを閉じる' : 'メニューを開く'}</span>
           <i /><i />

@@ -24,6 +24,7 @@ export const NAV = [
   { href: '/inventory', label: '在庫車', en: 'STOCK' },
   { href: '/kaitori', label: '買取', en: 'SELL YOUR CAR' },
   { href: '/testimonials', label: '納車写真', en: 'OWNERS' },
+  { href: '/blog', label: 'ブログ', en: 'BLOG' },
   { href: '/about', label: '会社案内', en: 'COMPANY' },
   { href: '/careers', label: '採用情報', en: 'RECRUIT' },
 ] as const;
