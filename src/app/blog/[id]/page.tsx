@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Assess } from '@/components/Assess';
 import { Entry } from '@/components/Entry';
 import { Img } from '@/components/Img';
-import { getPost, getPosts, lite, SAMPLE } from '@/lib/blog';
+import { getPost, getPosts, lite } from '@/lib/blog';
 import { day, withToc } from '@/lib/post';
 import { SHOP, TEL_HREF } from '@/lib/shop';
 
@@ -20,7 +20,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: post.description,
     alternates: { canonical: `/blog/${post.id}` },
     openGraph: { type: 'article', publishedTime: post.publishedAt, modifiedTime: post.revisedAt, images: [post.eyecatch?.url ?? '/img/og.jpg'] },
-    ...(SAMPLE && { robots: { index: false } }),
   };
 }
 
@@ -85,10 +84,12 @@ export default async function PostPage({ params }: Props) {
 
       <Assess />
 
-      <section className="wrap sec first">
-        <div className="top"><h2>ほかの記事</h2><Link href="/blog">すべて見る</Link></div>
-        <div className="entries">{others.map((p) => <Entry key={p.id} post={lite(p)} />)}</div>
-      </section>
+      {others.length > 0 && (
+        <section className="wrap sec first">
+          <div className="top"><h2>ほかの記事</h2><Link href="/blog">すべて見る</Link></div>
+          <div className="entries">{others.map((p) => <Entry key={p.id} post={lite(p)} />)}</div>
+        </section>
+      )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
     </>
   );

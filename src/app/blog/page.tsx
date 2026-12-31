@@ -1,16 +1,18 @@
 import type { Metadata } from 'next';
 import { Entries } from '@/components/Entries';
 import { Hero } from '@/components/Hero';
-import { getPosts, lite, SAMPLE } from '@/lib/blog';
+import { getPosts, lite } from '@/lib/blog';
 import { heroFrom } from '@/lib/hero';
-import { pageName } from '@/lib/shop';
+import { pageName, SHOP } from '@/lib/shop';
 
-export const metadata: Metadata = {
-  title: 'ブログ',
-  description: 'スポーツカーの買取と売却についての記事一覧です。車検切れやローン中の車の売り方、査定で見るところ、必要な書類などをまとめています。',
-  alternates: { canonical: '/blog' },
-  ...(SAMPLE && { robots: { index: false } }),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: 'ブログ',
+    description: `${SHOP.name}のブログです。スポーツカーの買取と売却について書いています。`,
+    alternates: { canonical: '/blog' },
+    ...(!(await getPosts()).length && { robots: { index: false } }), // 記事が 1 本もない間は検索結果に出さない
+  };
+}
 
 export default async function BlogPage() {
   const posts = await getPosts();
@@ -20,7 +22,7 @@ export default async function BlogPage() {
         <a href="/kaitori#form">無料買取査定</a>
       </Hero>
       <div className="page-head wrap" id="list"><h2>ブログ</h2></div>
-      <Entries posts={posts.map(lite)} />
+      {posts.length ? <Entries posts={posts.map(lite)} /> : <p className="wrap sec">記事はまだありません。</p>}
     </>
   );
 }

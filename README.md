@@ -54,7 +54,7 @@ npm run dev        # http://localhost:3000
 
 ## ブログ
 
-一覧（`/blog`）と記事（`/blog/<コンテンツID>`）のページです。**いまは見本の記事を表示しています**（`src/data/posts.ts`）。見本の間は、検索結果にもサイトマップにも出しません。
+一覧（`/blog`）と記事（`/blog/<コンテンツID>`）のページです。**記事はまだありません**（microCMS につなぐ前）。1 本もない間は、検索結果にもサイトマップにも出しません。
 
 microCMS で作る API は 2 つです。
 
@@ -72,7 +72,6 @@ microCMS で作る API は 2 つです。
 1. `src/lib/blog.ts` の `getPosts` と `getPost` を、microCMS から取り出す処理に差し替える（1 回に取れるのは 100 件まで）
 2. `scripts/fonts.mjs` で、記事の文字もフォントに含める（含めないと、サイトの他の場所で使っていない漢字だけ別の書体になる）
 3. microCMS の Webhook に Vercel の Deploy Hook を登録し、記事を公開するたびにビルドする
-4. `src/data/posts.ts` と `public/img/blog/`、`SAMPLE` を消す
 
 ## フォント
 
